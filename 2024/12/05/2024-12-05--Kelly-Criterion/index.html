@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+<html class="theme-next gemini use-motion" lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2"/>
+<meta name="theme-color" content="#222">
+
+
+
+  
+  
+  <!-- <link rel="stylesheet" href="/lib/needsharebutton/needsharebutton.css"> -->
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/gh/theme-next/theme-next-needmoreshare2@1/needsharebutton.min.css">
+
+
+
+
+
+
+
+
+
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="/lib/font-awesome/css/font-awesome.min.css?v=4.6.2" rel="stylesheet" type="text/css" />
+
+<link href="/css/main.css?v=6.5.0" rel="stylesheet" type="text/css" />
+
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png?v=6.5.0">
+
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icon/icon-32x32.png?v=6.5.0">
+
+
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/icon/icon-16x16.png?v=6.5.0">
+
+
+  <link rel="mask-icon" href="/images/logo.svg?v=6.5.0" color="#222">
+
+
+
+
+
+
+
+
+
+<script type="text/javascript" id="hexo.configurations">
+  var NexT = window.NexT || {};
+  var CONFIG = {
+    root: '',
+    scheme: 'Gemini',
+    version: '6.5.0',
+    sidebar: {"position":"left","display":"post","offset":12,"b2t":false,"scrollpercent":false,"onmobile":false},
+    fancybox: false,
+    fastclick: false,
+    lazyload: false,
+    tabs: true,
+    motion: {"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},
+    algolia: {
+      applicationID: '',
+      apiKey: '',
+      indexName: '',
+      hits: {"per_page":10},
+      labels: {"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}
+    }
+  };
+</script>
+
+
+  
+
+
+
+<meta name="baidu-site-verification" content="codeva-aFHa6yIe9q" />
+
+
+  <meta name="description" content="引子假设你面前摆着这样一个游戏：每投入一块钱，有50%的概率涨50%，变成一块五；也有50%的概率跌40%，变成六毛。直觉上，这似乎是个不错的买卖——期望收益是正的，赢面与输面对半，何乐而不为？">
+<meta property="og:type" content="article">
+<meta property="og:title" content="凯利公式——理性下注的数学边界">
+<meta property="og:url" content="http://once4623.site/2024/12/05/2024-12-05--Kelly-Criterion/index.html">
+<meta property="og:site_name" content="醉仙阁">
+<meta property="og:description" content="引子假设你面前摆着这样一个游戏：每投入一块钱，有50%的概率涨50%，变成一块五；也有50%的概率跌40%，变成六毛。直觉上，这似乎是个不错的买卖——期望收益是正的，赢面与输面对半，何乐而不为？">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://once4623.site/images/2024-12-05--Kelly-Criterion/1.png">
+<meta property="og:image" content="http://once4623.site/images/2024-12-05--Kelly-Criterion/2.png">
+<meta property="article:published_time" content="2024-12-05T11:03:07.000Z">
+<meta property="article:modified_time" content="2026-12-06T19:02:08.840Z">
+<meta property="article:author" content="OnceBeta">
+<meta property="article:tag" content="醉仙阁杂谈">
+<meta property="article:tag" content="金融工程">
+<meta property="article:tag" content="概率">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://once4623.site/images/2024-12-05--Kelly-Criterion/1.png">
+
+
+
+  <link rel="alternate" href="/atom.xml" title="醉仙阁" type="application/atom+xml" />
+
+
+
+
+  <link rel="canonical" href="http://once4623.site/2024/12/05/2024-12-05--Kelly-Criterion/"/>
+
+
+
+<script type="text/javascript" id="page.configurations">
+  CONFIG.page = {
+    sidebar: "",
+  };
+</script>
+
+  <title>凯利公式——理性下注的数学边界 | 醉仙阁</title>
+  
+
+
+
+
+
+
+
+
+
+
+
+  <noscript>
+  <style type="text/css">
+    .use-motion .motion-element,
+    .use-motion .brand,
+    .use-motion .menu-item,
+    .sidebar-inner,
+    .use-motion .post-block,
+    .use-motion .pagination,
+    .use-motion .comments,
+    .use-motion .post-header,
+    .use-motion .post-body,
+    .use-motion .collection-title { opacity: initial; }
+
+    .use-motion .logo,
+    .use-motion .site-title,
+    .use-motion .site-subtitle {
+      opacity: initial;
+      top: initial;
+    }
+
+    .use-motion {
+      .logo-line-before i { left: initial; }
+      .logo-line-after i { right: initial; }
+    }
+  </style>
+</noscript>
+
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 6.3.0"></head>
+
+<body itemscope itemtype="http://schema.org/WebPage" lang="zh-CN">
+
+  
+  
+    
+  
+
+  <div class="container sidebar-position-left page-post-detail">
+    <div class="headband"></div>
+
+    <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-wrapper">
+  <div class="site-meta ">
+    
+
+    <div class="custom-logo-site-title">
+      <a href="/" class="brand" rel="start">
+        <span class="logo-line-before"><i></i></span>
+        <span class="site-title">醉仙阁</span>
+        <span class="logo-line-after"><i></i></span>
+      </a>
+    </div>
+    
+      
+        <p class="site-subtitle">孤亭一座，美酒一盏；故人一梦，笙歌一曲。</p>
+      
+    
+  </div>
+
+  <div class="site-nav-toggle">
+    <button aria-label="切换导航栏">
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+    </button>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  
+    <ul id="menu" class="menu">
+      
+        
+        
+        
+          
+          <li class="menu-item menu-item-home">
+    <a href="/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-home"></i> <br />首页</a>
+  </li>
+        
+        
+        
+          
+          <li class="menu-item menu-item-about">
+    <a href="/about/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-user"></i> <br />关于</a>
+  </li>
+        
+        
+        
+          
+          <li class="menu-item menu-item-tags">
+    <a href="/tags/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-tags"></i> <br />标签</a>
+  </li>
+        
+        
+        
+          
+          <li class="menu-item menu-item-categories">
+    <a href="/categories/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-th"></i> <br />分类</a>
+  </li>
+        
+        
+        
+          
+          <li class="menu-item menu-item-archives">
+    <a href="/archives/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-archive"></i> <br />归档</a>
+  </li>
+        
+        
+        
+          
+          <li class="menu-item menu-item-notes">
+    <a href="/notes/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-edit"></i> <br />札记</a>
+  </li>
+
+      
+      
+        <li class="menu-item menu-item-search">
+          
+            <a href="javascript:;" class="popup-trigger">
+          
+            
+              <i class="menu-item-icon fa fa-search fa-fw"></i> <br />搜索</a>
+        </li>
+      
+    </ul>
+  
+
+  
+
+  
+    <div class="site-search">
+      
+  <div class="popup search-popup local-search-popup">
+  <div class="local-search-header clearfix">
+    <span class="search-icon">
+      <i class="fa fa-search"></i>
+    </span>
+    <span class="popup-btn-close">
+      <i class="fa fa-times-circle"></i>
+    </span>
+    <div class="local-search-input-wrapper">
+      <input autocomplete="off"
+             placeholder="搜索..." spellcheck="false"
+             type="text" id="local-search-input">
+    </div>
+  </div>
+  <div id="local-search-result"></div>
+</div>
+
+
+
+    </div>
+  
+</nav>
+
+
+
+  
+
+<script src="//cdn.bootcss.com/jquery/3.2.1/jquery.min.js"></script>
+
+<script language="javascript" src="/plugin/clicking.js"></script>
+
+</div>
+    </header>
+
+    
+
+
+    <main id="main" class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+            
+
+          
+          <div id="content" class="content">
+            
+
+  <div id="posts" class="posts-expand">
+    
+
+  
+
+  
+  
+  
+
+  
+
+  <article class="post post-type-normal" itemscope itemtype="http://schema.org/Article">
+  
+  
+  
+  <div class="post-block">
+    <link itemprop="mainEntityOfPage" href="http://once4623.site/2024/12/05/2024-12-05--Kelly-Criterion/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="name" content="OnceBeta">
+      <meta itemprop="description" content="">
+      <meta itemprop="image" content="/images/avatar.gif">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="醉仙阁">
+    </span>
+
+    
+      <header class="post-header">
+
+        
+        
+          <h1 class="post-title" itemprop="name headline">凯利公式——理性下注的数学边界
+              
+            
+          </h1>
+        
+
+        <div class="post-meta">
+          <span class="post-time">
+
+            
+            
+            
+
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">发表于</span>
+              
+
+              
+                
+              
+
+              <time title="创建时间：2024-12-05 19:03:07" itemprop="dateCreated datePublished" datetime="2024-12-05T19:03:07+08:00">2024-12-05</time>
+            
+
+            
+          </span>
+
+          
+            <span class="post-category" >
+            
+              <span class="post-meta-divider">|</span>
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-folder-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">分类于</span>
+              
+              
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing"><a href="/categories/Finance/" itemprop="url" rel="index"><span itemprop="name">Finance</span></a></span>
+
+                
+                
+              
+            </span>
+          
+
+          
+            
+              <span class="post-comments-count">
+                <span class="post-meta-divider">|</span>
+                <span class="post-meta-item-icon">
+                  <i class="fa fa-comment-o"></i>
+                </span>
+                <a href="/2024/12/05/2024-12-05--Kelly-Criterion/#comments" itemprop="discussionUrl">
+                  <span class="post-meta-item-text">评论数：</span> <span class="post-comments-count valine-comment-count" data-xid="/2024/12/05/2024-12-05--Kelly-Criterion/" itemprop="commentCount"></span>
+                </a>
+              </span>
+            
+          
+
+          
+          
+
+          
+
+          
+            <div class="post-symbolscount">
+              
+
+              
+                <span class="post-meta-item-icon">
+                  <i class="fa fa-file-word-o"></i>
+                </span>
+                
+                  <span class="post-meta-item-text">本文字数：</span>
+                
+                <span title="本文字数">10k</span>
+              
+
+              
+                <span class="post-meta-divider">|</span>
+              
+
+              
+                <span class="post-meta-item-icon">
+                  <i class="fa fa-clock-o"></i>
+                </span>
+                
+                  <span class="post-meta-item-text">阅读时长 &asymp;</span>
+                
+                <span title="阅读时长">9 分钟</span>
+              
+            </div>
+          
+
+          
+
+        </div>
+      </header>
+    
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+      
+
+      
+        <h1 id="引子"><a href="#引子" class="headerlink" title="引子"></a>引子</h1><p>假设你面前摆着这样一个游戏：每投入一块钱，有50%的概率涨50%，变成一块五；也有50%的概率跌40%，变成六毛。直觉上，这似乎是个不错的买卖——期望收益是正的，赢面与输面对半，何乐而不为？</p>
+<span id="more"></span>
+<p>但事实上，同样一个游戏，换一种玩法，结局可能天差地别。如果你每一轮都投入固定的一块钱本金，赚了取走、亏了认赔，重复玩很多轮，长期平均回报会稳稳收敛到数学期望——每轮净赚五分钱。可如果你把本金连同收益一股脑全部再投进去，滚雪球式地复投，那么尽管每一轮的期望都是正的，从长期看却几乎必然血本无归。</p>
+<p>同样是正期望，为什么一种玩法稳赚、另一种玩法必死？这背后藏着的，正是投资世界里最重要、也最反直觉的一条准则——凯利公式(Kelly criterion)。</p>
+<h1 id="建模"><a href="#建模" class="headerlink" title="建模"></a>建模</h1><p>我们不妨把问题稍微推广一下，用数学的语言重新描述。假设每一期投入一块钱，有概率 $p$ 带来 $a$ 的净收益，有概率 $q = 1-p$ 带来 $b$ 的净亏损。也就是说，股票每一期的净回报率 $R$ 是一个伯努利随机变量：</p>
+<script type="math/tex; mode=display">
+R = \begin{cases} +a, & \text{概率为 } p \\ -b, & \text{概率为 } q = 1-p \end{cases}</script><p>再设投资者的初始财富为 $W_0$。他可以采取的策略是：每一期把当前财富的一定比例 $\ell_t$ 投入股票，其余部分作为现金或无风险资产按兵不动。那么第 $t$ 期与第 $t-1$ 期财富之间满足</p>
+<script type="math/tex; mode=display">
+W_t = W_{t-1}(1+\ell_t R_t),</script><p>经过 $T$ 轮之后，财富变为</p>
+<script type="math/tex; mode=display">
+W_T = W_0 \prod_{t=1}^{T}(1+\ell_t R_t). \tag{1}</script><p>现在考虑一种特殊但极其重要的策略——每一期都用同一个固定比例 $\ell$ 买入，即 $\ell_1 = \ell_2 = \cdots = \ell$。对式(1)两边取对数，得到</p>
+<script type="math/tex; mode=display">
+\log W_T = \log W_0 + \sum_{t=1}^{T}\log(1+\ell R_t).</script><p>根据强大数定律，</p>
+<script type="math/tex; mode=display">
+\frac{1}{T}\log\frac{W_T}{W_0} = \frac{1}{T}\sum_{t=1}^{T}\log(1+\ell R_t) \xrightarrow{a.s.} E[\log(1+\ell R)].</script><p>也就是说，采用固定比例策略的投资者，他的长期平均连续复利收益率就是 $E[\log(1+\ell R)]$。记这个量为 $g(\ell)$：</p>
+<script type="math/tex; mode=display">
+g(\ell) = E[\log(1+\ell R)] = p\log(1+\ell a) + q\log(1-\ell b).</script><p>对 $\ell$ 求导并令导数为零，</p>
+<script type="math/tex; mode=display">
+\frac{pa}{1+\ell a} - \frac{qb}{1-\ell b} = 0,</script><p>解这个方程，得到</p>
+<script type="math/tex; mode=display">
+\ell^* = \frac{pa-qb}{ab} = \frac{p}{b} - \frac{q}{a}. \tag{2}</script><p>简单地说，式(2)就是凯利准则(Kelly criterion)在伯努利情形下的一种形式——它告诉我们，在这样一个简单的赌局里，每一轮该把多大比例的身家押上去，才能让财富在长期里增长得最快。</p>
+<h1 id="由来"><a href="#由来" class="headerlink" title="由来"></a>由来</h1><p>这个公式的诞生，说来颇为有趣。它并非出自某位埋头苦算的数学家之手，而是源于一档有奖竞猜电视节目——The $64,000 Question(《64000美元问题》)。</p>
+<p>当年，一帮聪明的赌徒发现了一个漏洞：美国东西海岸的电视转播存在时间差。节目在东海岸先播，西海岸的观众要晚一些才能看到，于是西海岸的人可以利用这段时间差提前知道答案，再通过电话下注。凯利(John Larry Kelly)听说这件事后，顺势提出了一个更一般的问题：如果一个人借助一条有噪声的电话线，拿到了不完全可靠的内幕消息，那么他该如何下注，才能让自己的资金在长期里增长得最快？</p>
+<p>他把这个问题抽象成数学模型，推导出了今天我们称之为凯利公式的结果，还给出了一个信息论上的解释：在最优下注比例下，资金的指数增长率恰好等于这条信道的传输速率。换句话说，凯利公式最初的归宿并非赌场，而是贝尔实验室的通信理论——它是「信息率」在博弈场景下的一次惊艳落地。凯利本人的论文<em>A New Interpretation of Information Rate</em>发表在1956年的<em>Bell System Technical Journal</em>上，题目里没有赌徒，也没有金钱，只有「信息」。</p>
+<h1 id="最优"><a href="#最优" class="headerlink" title="最优"></a>最优</h1><p>值得注意的是，我们刚才的推导，只说明在所有「固定比例」策略里，$\ell^*$ 是最优的。凯利在原始论文中猜测，这种固定比例策略在所有可采取的策略中同样是最优的，但他没有给出证明。</p>
+<p>直到1960年，也就是凯利论文发表后的第四年，布莱曼(Leo Breiman)才严格证明了这一点。他的定理大致是说：设采用策略 $\ell^<em>$ 时第 $T$ 期财富为 $W_T^{\ell^</em>}$，采用任何其它策略 $\pi$ 时第 $T$ 期财富为 $W_T^{\pi}$，那么两者财富比值的极限期望不超过1：</p>
+<script type="math/tex; mode=display">
+E\left(\lim_{T\to\infty} \frac{W_T^{\pi}}{W_T^{\ell^*}}\right) \le 1.</script><p>1988年，阿尔戈耶(Algoet)与柯沃(Cover)又进一步证明，从长期平均连续复利率来看，$\ell^*$ 给出的增长率也是所有可能策略中最高的。至此，「凯利策略在长期意义下最优」这一结论有了坚实的数学支撑——它不再是一条经验法则，而是一条定理。</p>
+<h1 id="四慧"><a href="#四慧" class="headerlink" title="四慧"></a>四慧</h1><p>从式(2)出发，我们能读出至少四条投资智慧。它们每一条都朴素，却每一条都常被忽略。</p>
+<p><strong>其一，只投资期望为正的资产。</strong> 式(2)的分子 $pa-qb$，正是资产每一轮净收益率的期望 $E(R)$。只有当 $E(R)&gt;0$ 时，$\ell^<em>$ 才是正数；当 $E(R)&lt;0$ 时，$\ell^</em>&lt;0$，意味着如果条件允许，你应当反过来做空这种资产。所以，无论在什么时候，我们都不该买彩票或者赌博，因为这两个游戏的期望回报通常都是负数。俗话说「光脚的不怕穿鞋的」，很多人越是窘迫，越渴望一夜暴富，觉得自己没什么可失去的，于是赌上全部身家去拼一把。不可否认，的确有人靠运气成了——美国联邦快递创始人史密斯(Fred Smith)在公司资金快烧光、账上只剩五千美金时，孤注一掷走进拉斯维加斯的赌场玩二十一点，竟靠赢来的两万七千美元让公司多撑了一周，并在这周里融到了1100万美元。但这样的传奇，说到底只是幸存者偏差；更多人拼上全部身家的结果，是连留在牌桌上的机会也彻底失去了。</p>
+<p><strong>其二，永远警惕爆仓的风险。</strong> 无论是资深投资者还是老练赌徒，都明白「活下来」是第一要务。但很多人有个误区，觉得只要不 all-in，就不会出局。事实上，你并不需要等到财富严格归零才被宣告出局——只要资金低于最低保证金或最低可交易单位，你就已经爆仓了。当长期平均连续复利率 $g(\ell)&lt;0$ 时，财富 $W_T$ 几乎必然趋向于零。由于 $g(\ell)$ 是个开口向下的函数，在区间 $(\ell^<em>, 1)$ 内存在唯一的零点 $\hat{\ell}$，它就是爆仓的临界点：一旦下注比例超过 $\hat{\ell}$，破产就只是时间问题，这在投资里叫作过度下注(overbetting)。人们往往大大低估这个临界点。仍以开头的抛硬币游戏为例，$g(\ell)=\frac12\log(1+0.5\ell)+\frac12\log(1-0.4\ell)$，可解得 $\ell^</em>=0.25$、$\hat{\ell}=0.5$——最佳下注比例是25%，而一旦超过50%，长期走向破产只是早晚的事。这个数字，是不是比你想象中低得多？</p>
+<p><strong>其三，赔率高而胜率低的游戏应多下注，赔率低而胜率高的游戏反而要少下注。</strong> 看这样两个资产：</p>
+<script type="math/tex; mode=display">
+R_1 = \begin{cases} +0.2, & \text{概率 }90\% \\ -1, & \text{概率 }10\% \end{cases}, \qquad
+R_2 = \begin{cases} +10, & \text{概率 }10\% \\ -1, & \text{概率 }90\% \end{cases}.</script><p>不难算出，两者的期望收益相等，$E(R_1)=E(R_2)=0.1$。但代入凯利公式，最优下注比例却分别是 $\ell_1^<em>=50\%$、$\ell_2^</em>=1\%$。第一个是「高胜率、低赔率」的大博小游戏，最优下注竟高达五成；第二个是「低胜率、高赔率」的小博大游戏，最优下注却只有区区1%。这与很多人的直觉恰好相反——多数人只盯着小博大游戏那极其丰厚的回报，觉得只要赢一次就翻身了。这是典型的赌徒心态，把命运全然交给运气，而运气也许能赢一两次，却不可能次次都赢。</p>
+<p><strong>其四，坚持一套稳定的策略。</strong> 布莱曼定理从数学上论证了这一点：在市场里反复折腾，往往适得其反。很多股民天天盯着大盘频繁交易，这些「劳模」投资者的回报率反而不高。更经典的一个错误是「追涨杀跌」——牛市时重仓甚至加杠杆，熊市时又疯狂割肉离场，这等于主动放大了自己的风险。而根据凯利公式，正确的做法恰恰是逆市场而动：股票大涨、它在组合中的比例升高时，应当卖出部分仓位、兑现收益；股票大跌时，不应当恐慌割肉，而应让现金发挥作用，买入股票以维持原有的投资比例。这正是巴菲特那句名言的精髓——别人贪婪时我恐惧，别人恐惧时我贪婪。</p>
+<h1 id="模拟"><a href="#模拟" class="headerlink" title="模拟"></a>模拟</h1><p>数学推导固然严谨，但「长期几乎必然爆仓」这种结论，落在直觉上终究有些抽象。我们不妨用程序亲手把这几条比例各自的命运模拟一遍，让数字自己说话。</p>
+<p>仍以开头的抛硬币游戏为例：每轮50%的概率涨50%、50%的概率跌40%。我们让大量虚拟玩家分别以25%、50%、80%、100%四个比例下注，每人连续玩两千轮，再看他们最终的财富分布。核心逻辑不过是一行乘法——每轮把财富乘以「1+比例×本轮收益率」：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line">rng = np.random.default_rng(<span class="number">20241205</span>)</span><br><span class="line">p, a, b = <span class="number">0.5</span>, <span class="number">0.5</span>, <span class="number">0.4</span>   <span class="comment"># 抛硬币游戏：涨50% 或 跌40%</span></span><br><span class="line">T, N = <span class="number">2000</span>, <span class="number">4000</span>         <span class="comment"># 每人 2000 轮，每档 4000 人</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">simulate</span>(<span class="params">f, T, N</span>):</span><br><span class="line">    draws = rng.binomial(<span class="number">1</span>, p, size=(N, T))        <span class="comment"># 1 代表赢 +a，0 代表亏 -b</span></span><br><span class="line">    ret = np.where(draws == <span class="number">1</span>, a, -b)</span><br><span class="line">    wealth = np.ones(N)</span><br><span class="line">    <span class="keyword">for</span> t <span class="keyword">in</span> <span class="built_in">range</span>(T):</span><br><span class="line">        wealth *= (<span class="number">1</span> + f * ret[:, t])              <span class="comment"># 每轮按固定比例 f 复投</span></span><br><span class="line">    <span class="keyword">return</span> wealth</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> f <span class="keyword">in</span> [<span class="number">0.25</span>, <span class="number">0.5</span>, <span class="number">0.8</span>, <span class="number">1.0</span>]:</span><br><span class="line">    w = simulate(f, T, N)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;比例 <span class="subst">&#123;f:<span class="number">.0</span>%&#125;</span>: 中位数 <span class="subst">&#123;np.median(w):<span class="number">.3</span>e&#125;</span>, 破产率 <span class="subst">&#123;(w &lt; <span class="number">1e-6</span>).mean():<span class="number">.1</span>%&#125;</span>&quot;</span>)</span><br></pre></td></tr></table></figure>
+<p><img src="/images/2024-12-05--Kelly-Criterion/1.png" alt="财富分布与破产演化"></p>
+<p>结果令人警醒。左图是两千轮之后各档玩家的财富分布：以25%（凯利最优）下注的玩家，财富稳稳聚在高位，鲜有人归零；以50%（爆仓临界）下注的玩家，财富摊成了一条宽阔的分布带，中位数已跌回起点附近；而以80%、100%下注的玩家，几乎无一例外地跌落到横轴最左端——财富逼近于零。右图则展示了破产比例随轮数的演化：全押者不过五六百轮便全军覆没，过度下注者随后跟进，而凯利比例的那条曲线，自始至终趴在零上，纹丝不动。</p>
+<p>值得注意的是，这场模拟里没有任何一方是「技术差」——所有人面对的是同一个公平赌局，每一轮的期望都是正的。唯一的区别，只是下注比例这一个数字。可就是这一个数字，把「稳赚」与「必死」从理论上彻底分开。这或许正是凯利公式最冷酷、也最深刻的启示：在长期里，决定你结局的往往不是你看对了多少次，而是你有没有在正确的地方，押上正确的大小。</p>
+<p>更进一步，我们还可以反过来验证公式本身。固定比例策略的长期平均连续复利率，理论上应当等于 $g(\ell)=\frac12\log(1+0.5\ell)+\frac12\log(1-0.4\ell)$。我们沿横轴取若干个下注比例，对每个比例都模拟出数千名玩家、五千轮的长期平均增长率，再把它们与理论曲线叠在一起：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">g</span>(<span class="params">ell</span>):</span><br><span class="line">    <span class="keyword">return</span> p * np.log(<span class="number">1</span> + ell * a) + (<span class="number">1</span> - p) * np.log(<span class="number">1</span> - ell * b)</span><br><span class="line"></span><br><span class="line">ells = np.linspace(<span class="number">0</span>, <span class="number">0.9</span>, <span class="number">200</span>)</span><br><span class="line">theory = g(ells)          <span class="comment"># 理论曲线</span></span><br><span class="line"><span class="comment"># 对若干比例做蒙特卡洛估计，散点与理论曲线对照</span></span><br></pre></td></tr></table></figure>
+<p><img src="/images/2024-12-05--Kelly-Criterion/2.png" alt="理论曲线与模拟对照"></p>
+<p>图上的红色散点是模拟估计，蓝色曲线是理论公式。可以看到，散点几乎严丝合缝地落在曲线上，峰值也精确地出现在 $\ell^*=0.25$ 处。理论推导与程序模拟两条完全独立的路径在这里互相印证——这也正是我们反复强调的那套论证习惯：能用两种方法交叉验证的结论，才最靠得住。</p>
+<h1 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h1><p>凯利公式的真正价值，不在于它给出的那个具体数字，而在于它逼我们把「下注」这件事放到长期与概率的尺度上重新审视。它告诉我们，正期望不等于可下重注，可下重注不等于可以梭哈，而真正的财富增长，来自对比例与纪律近乎偏执的坚持。</p>
+<p>投资这件事，说难也难，说简单也简单，只要把握住几条大的原则，任何人都不难获得可观的长期回报。然而真正困难的，是十年如一日地坚持原则，不因市场的大起大落而动作变形。与其说这是考验技术，不如说是在考验人性。</p>
+<blockquote>
+<p>本文由 AI 生成，重要决策请经专业人员核验。</p>
+</blockquote>
+
+      
+    </div>
+
+    
+
+    
+    
+    
+
+    
+
+    
+      <div>
+        <div style="padding: 10px 0; margin: 20px auto; width: 90%; text-align: center;">
+  <div></div>
+  <button id="rewardButton" disable="enable" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display='block';} else {qr.style.display='none'}">
+    <span>打赏</span>
+  </button>
+  <div id="QR" style="display: none;">
+
+    
+      <div id="wechat" style="display: inline-block">
+        <img id="wechat_qr" src="/images/rewards/wechatpay.jpg" alt="OnceBeta 微信支付"/>
+        <p>微信支付</p>
+      </div>
+    
+
+    
+      <div id="alipay" style="display: inline-block">
+        <img id="alipay_qr" src="/images/rewards/alipay.jpg" alt="OnceBeta 支付宝"/>
+        <p>支付宝</p>
+      </div>
+    
+
+    
+
+  </div>
+</div>
+
+      </div>
+    
+
+    
+
+    <footer class="post-footer">
+      
+        <div class="post-tags">
+          
+            <a href="/tags/%E9%86%89%E4%BB%99%E9%98%81%E6%9D%82%E8%B0%88/" rel="tag"># 醉仙阁杂谈</a>
+          
+            <a href="/tags/%E9%87%91%E8%9E%8D%E5%B7%A5%E7%A8%8B/" rel="tag"># 金融工程</a>
+          
+            <a href="/tags/%E6%A6%82%E7%8E%87/" rel="tag"># 概率</a>
+          
+        </div>
+      
+
+      
+      
+        <div class="post-widgets">
+        
+
+        
+
+        
+          
+          <div class="social_share">
+            
+            
+               <div id="needsharebutton-postbottom">
+                 <span class="btn">
+                    <i class="fa fa-share-alt" aria-hidden="true"></i>
+                 </span>
+               </div>
+            
+          </div>
+        
+        </div>
+      
+      
+
+      
+        <div class="post-nav">
+          <div class="post-nav-next post-nav-item">
+            
+              <a href="/2024/10/25/2024-10-25--Bessel/" rel="next" title="纯粹数学科普系列(三)：特殊函数(三)">
+                <i class="fa fa-chevron-left"></i> 纯粹数学科普系列(三)：特殊函数(三)
+              </a>
+            
+          </div>
+
+          <span class="post-nav-divider"></span>
+
+          <div class="post-nav-prev post-nav-item">
+            
+              <a href="/2024/12/08/2024-12-08--1D-Chess/" rel="prev" title="一款有趣的国际象棋变种：一维国际象棋(1D Chess)">
+                一款有趣的国际象棋变种：一维国际象棋(1D Chess) <i class="fa fa-chevron-right"></i>
+              </a>
+            
+          </div>
+        </div>
+      
+
+      
+      
+    </footer>
+  </div>
+  
+  
+  
+  </article>
+
+
+  </div>
+
+
+          </div>
+          
+
+  
+    <div class="comments" id="comments">
+    </div>
+  
+
+
+
+        </div>
+        
+          
+  
+  <div class="sidebar-toggle">
+    <div class="sidebar-toggle-line-wrap">
+      <span class="sidebar-toggle-line sidebar-toggle-line-first"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-middle"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-last"></span>
+    </div>
+  </div>
+
+  <aside id="sidebar" class="sidebar">
+    
+    <div class="sidebar-inner">
+
+      
+
+      
+        <ul class="sidebar-nav motion-element">
+          <li class="sidebar-nav-toc sidebar-nav-active" data-target="post-toc-wrap">
+            文章目录
+          </li>
+          <li class="sidebar-nav-overview" data-target="site-overview-wrap">
+            站点概览
+          </li>
+        </ul>
+      
+
+      <section class="site-overview-wrap sidebar-panel">
+        <div class="site-overview">
+          <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+            
+              <p class="site-author-name" itemprop="name">OnceBeta</p>
+              <p class="site-description motion-element" itemprop="description"></p>
+          </div>
+
+          
+            <nav class="site-state motion-element">
+              
+                <div class="site-state-item site-state-posts">
+                
+                  <a href="/archives/%20%7C%7C%20archive">
+                
+                    <span class="site-state-item-count">84</span>
+                    <span class="site-state-item-name">日志</span>
+                  </a>
+                </div>
+              
+
+              
+                
+                
+                <div class="site-state-item site-state-categories">
+                  <a href="/categories/index.html">
+                    
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                    <span class="site-state-item-count">19</span>
+                    <span class="site-state-item-name">分类</span>
+                  </a>
+                </div>
+              
+
+              
+                
+                
+                <div class="site-state-item site-state-tags">
+                  <a href="/tags/index.html">
+                    
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                    <span class="site-state-item-count">58</span>
+                    <span class="site-state-item-name">标签</span>
+                  </a>
+                </div>
+              
+            </nav>
+          
+
+          
+            <div class="feed-link motion-element">
+              <a href="/atom.xml" rel="alternate">
+                <i class="fa fa-rss"></i>
+                RSS
+              </a>
+            </div>
+          
+
+          
+            <div class="links-of-author motion-element">
+              
+                <span class="links-of-author-item">
+                  <a href="https://github.com/oncebeta" target="_blank" title="GitHub"><i class="fa fa-fw fa-github"></i>GitHub</a>
+                  
+                </span>
+              
+                <span class="links-of-author-item">
+                  <a href="mailto:oncebeta@hotmail.com" target="_blank" title="E-Mail"><i class="fa fa-fw fa-envelope"></i>E-Mail</a>
+                  
+                </span>
+              
+            </div>
+          
+
+          
+          
+
+          
+          
+
+          
+            
+          
+          
+
+        </div>
+      </section>
+
+      
+      <!--noindex-->
+        <section class="post-toc-wrap motion-element sidebar-panel sidebar-panel-active">
+          <div class="post-toc">
+
+            
+              
+            
+
+            
+              <div class="post-toc-content"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%BC%95%E5%AD%90"><span class="nav-number">1.</span> <span class="nav-text">引子</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%BB%BA%E6%A8%A1"><span class="nav-number">2.</span> <span class="nav-text">建模</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%94%B1%E6%9D%A5"><span class="nav-number">3.</span> <span class="nav-text">由来</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%9C%80%E4%BC%98"><span class="nav-number">4.</span> <span class="nav-text">最优</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9B%9B%E6%85%A7"><span class="nav-number">5.</span> <span class="nav-text">四慧</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%A8%A1%E6%8B%9F"><span class="nav-number">6.</span> <span class="nav-text">模拟</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">7.</span> <span class="nav-text">总结</span></a></li></ol></div>
+            
+
+          </div>
+        </section>
+      <!--/noindex-->
+      
+
+      
+
+    </div>
+  </aside>
+
+
+        
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="footer-inner">
+        <div class="copyright"> &copy; 2017 – <span itemprop="copyrightYear">2026</span>
+  <span class="with-love" id="animate">
+    <i class="fa fa-user"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">OnceBeta</span>
+
+  
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-area-chart"></i>
+    </span>
+    
+    <span title="站点总字数">237k</span>
+  
+
+  
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    
+    <span title="站点阅读时长">3:35</span>
+  
+</div>
+
+
+
+
+  <div class="powered-by">由 <a class="theme-link" target="_blank" href="https://hexo.io">Hexo</a> 强力驱动 v6.3.0</div>
+
+
+
+  <span class="post-meta-divider">|</span>
+
+
+
+  <div class="theme-info">主题 – <a class="theme-link" target="_blank" href="https://theme-next.org">NexT.Gemini</a> v6.5.0</div>
+
+
+
+  <div class="footer-custom">Hosted by <a target="_blank" rel="external nofollow" href="https://github.com"><b>Github Pages</b></a></div>
+
+
+        
+<div class="busuanzi-count">
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+  
+    <span class="site-uv" title="总访客量">
+      <i class="fa fa-user"></i>
+      <span>328</span><span class="busuanzi-value" id="busuanzi_value_site_uv" style="position: relative; top: 0px; left: -5px"></span>
+    </span>
+  
+
+  
+</div>
+
+
+
+
+
+
+
+
+
+        
+      </div>
+    </footer>
+
+    
+      <div class="back-to-top">
+        <i class="fa fa-arrow-up"></i>
+        
+      </div>
+    
+
+    
+	
+    
+
+    
+  </div>
+
+  
+
+<script type="text/javascript">
+  if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
+    window.Promise = null;
+  }
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <script type="text/javascript" src="/lib/jquery/index.js?v=2.1.3"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/velocity/velocity.min.js?v=1.2.1"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/velocity/velocity.ui.min.js?v=1.2.1"></script>
+  
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/utils.js?v=6.5.0"></script>
+
+  <script type="text/javascript" src="/js/src/motion.js?v=6.5.0"></script>
+
+
+
+  
+  
+
+
+  <script type="text/javascript" src="/js/src/affix.js?v=6.5.0"></script>
+
+  <script type="text/javascript" src="/js/src/schemes/pisces.js?v=6.5.0"></script>
+
+
+
+  
+  <script type="text/javascript" src="/js/src/scrollspy.js?v=6.5.0"></script>
+<script type="text/javascript" src="/js/src/post-details.js?v=6.5.0"></script>
+
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/bootstrap.js?v=6.5.0"></script>
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+
+  <script src="//cdn1.lncld.net/static/js/3.0.4/av-min.js"></script>
+  
+  
+  <script src="//unpkg.com/valine/dist/Valine.min.js"></script>
+  
+  <script type="text/javascript">
+    var GUEST = ['nick','mail','link'];
+    var guest = 'nick,mail,link';
+    guest = guest.split(',').filter(function (item) {
+      return GUEST.indexOf(item)>-1;
+    });
+    new Valine({
+        el: '#comments' ,
+        verify: false,
+        notify: false,
+        appId: 'A0LxPIblZQraE1pE3wgja77R-gzGzoHsz',
+        appKey: 'FEfFb3db4snjoaypNLO03CBL',
+        placeholder: 'Just go go',
+        avatar:'mm',
+        meta:guest,
+        pageSize:'10' || 10,
+        visitor: false
+    });
+  </script>
+
+
+
+  
+
+  <script type="text/javascript">
+    // Popup Window;
+    var isfetched = false;
+    var isXml = true;
+    // Search DB path;
+    var search_path = "search.xml";
+    if (search_path.length === 0) {
+      search_path = "search.xml";
+    } else if (/json$/i.test(search_path)) {
+      isXml = false;
+    }
+    var path = "/" + search_path;
+    // monitor main search box;
+
+    var onPopupClose = function (e) {
+      $('.popup').hide();
+      $('#local-search-input').val('');
+      $('.search-result-list').remove();
+      $('#no-result').remove();
+      $(".local-search-pop-overlay").remove();
+      $('body').css('overflow', '');
+    }
+
+    function proceedsearch() {
+      $("body")
+        .append('<div class="search-popup-overlay local-search-pop-overlay"></div>')
+        .css('overflow', 'hidden');
+      $('.search-popup-overlay').click(onPopupClose);
+      $('.popup').toggle();
+      var $localSearchInput = $('#local-search-input');
+      $localSearchInput.attr("autocapitalize", "none");
+      $localSearchInput.attr("autocorrect", "off");
+      $localSearchInput.focus();
+    }
+
+    // search function;
+    var searchFunc = function(path, search_id, content_id) {
+      'use strict';
+
+      // start loading animation
+      $("body")
+        .append('<div class="search-popup-overlay local-search-pop-overlay">' +
+          '<div id="search-loading-icon">' +
+          '<i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>' +
+          '</div>' +
+          '</div>')
+        .css('overflow', 'hidden');
+      $("#search-loading-icon").css('margin', '20% auto 0 auto').css('text-align', 'center');
+
+      
+
+      $.ajax({
+        url: path,
+        dataType: isXml ? "xml" : "json",
+        async: true,
+        success: function(res) {
+          // get the contents from search data
+          isfetched = true;
+          $('.popup').detach().appendTo('.header-inner');
+          var datas = isXml ? $("entry", res).map(function() {
+            return {
+              title: $("title", this).text(),
+              content: $("content",this).text(),
+              url: $("url" , this).text()
+            };
+          }).get() : res;
+          var input = document.getElementById(search_id);
+          var resultContent = document.getElementById(content_id);
+          var inputEventFunction = function() {
+            var searchText = input.value.trim().toLowerCase();
+            var keywords = searchText.split(/[\s\-]+/);
+            if (keywords.length > 1) {
+              keywords.push(searchText);
+            }
+            var resultItems = [];
+            if (searchText.length > 0) {
+              // perform local searching
+              datas.forEach(function(data) {
+                var isMatch = false;
+                var hitCount = 0;
+                var searchTextCount = 0;
+                var title = data.title.trim();
+                var titleInLowerCase = title.toLowerCase();
+                var content = data.content.trim().replace(/<[^>]+>/g,"");
+                
+                var contentInLowerCase = content.toLowerCase();
+                var articleUrl = decodeURIComponent(data.url);
+                var indexOfTitle = [];
+                var indexOfContent = [];
+                // only match articles with not empty titles
+                if(title != '') {
+                  keywords.forEach(function(keyword) {
+                    function getIndexByWord(word, text, caseSensitive) {
+                      var wordLen = word.length;
+                      if (wordLen === 0) {
+                        return [];
+                      }
+                      var startPosition = 0, position = [], index = [];
+                      if (!caseSensitive) {
+                        text = text.toLowerCase();
+                        word = word.toLowerCase();
+                      }
+                      while ((position = text.indexOf(word, startPosition)) > -1) {
+                        index.push({position: position, word: word});
+                        startPosition = position + wordLen;
+                      }
+                      return index;
+                    }
+
+                    indexOfTitle = indexOfTitle.concat(getIndexByWord(keyword, titleInLowerCase, false));
+                    indexOfContent = indexOfContent.concat(getIndexByWord(keyword, contentInLowerCase, false));
+                  });
+                  if (indexOfTitle.length > 0 || indexOfContent.length > 0) {
+                    isMatch = true;
+                    hitCount = indexOfTitle.length + indexOfContent.length;
+                  }
+                }
+
+                // show search results
+
+                if (isMatch) {
+                  // sort index by position of keyword
+
+                  [indexOfTitle, indexOfContent].forEach(function (index) {
+                    index.sort(function (itemLeft, itemRight) {
+                      if (itemRight.position !== itemLeft.position) {
+                        return itemRight.position - itemLeft.position;
+                      } else {
+                        return itemLeft.word.length - itemRight.word.length;
+                      }
+                    });
+                  });
+
+                  // merge hits into slices
+
+                  function mergeIntoSlice(text, start, end, index) {
+                    var item = index[index.length - 1];
+                    var position = item.position;
+                    var word = item.word;
+                    var hits = [];
+                    var searchTextCountInSlice = 0;
+                    while (position + word.length <= end && index.length != 0) {
+                      if (word === searchText) {
+                        searchTextCountInSlice++;
+                      }
+                      hits.push({position: position, length: word.length});
+                      var wordEnd = position + word.length;
+
+                      // move to next position of hit
+
+                      index.pop();
+                      while (index.length != 0) {
+                        item = index[index.length - 1];
+                        position = item.position;
+                        word = item.word;
+                        if (wordEnd > position) {
+                          index.pop();
+                        } else {
+                          break;
+                        }
+                      }
+                    }
+                    searchTextCount += searchTextCountInSlice;
+                    return {
+                      hits: hits,
+                      start: start,
+                      end: end,
+                      searchTextCount: searchTextCountInSlice
+                    };
+                  }
+
+                  var slicesOfTitle = [];
+                  if (indexOfTitle.length != 0) {
+                    slicesOfTitle.push(mergeIntoSlice(title, 0, title.length, indexOfTitle));
+                  }
+
+                  var slicesOfContent = [];
+                  while (indexOfContent.length != 0) {
+                    var item = indexOfContent[indexOfContent.length - 1];
+                    var position = item.position;
+                    var word = item.word;
+                    // cut out 100 characters
+                    var start = position - 20;
+                    var end = position + 80;
+                    if(start < 0){
+                      start = 0;
+                    }
+                    if (end < position + word.length) {
+                      end = position + word.length;
+                    }
+                    if(end > content.length){
+                      end = content.length;
+                    }
+                    slicesOfContent.push(mergeIntoSlice(content, start, end, indexOfContent));
+                  }
+
+                  // sort slices in content by search text's count and hits' count
+
+                  slicesOfContent.sort(function (sliceLeft, sliceRight) {
+                    if (sliceLeft.searchTextCount !== sliceRight.searchTextCount) {
+                      return sliceRight.searchTextCount - sliceLeft.searchTextCount;
+                    } else if (sliceLeft.hits.length !== sliceRight.hits.length) {
+                      return sliceRight.hits.length - sliceLeft.hits.length;
+                    } else {
+                      return sliceLeft.start - sliceRight.start;
+                    }
+                  });
+
+                  // select top N slices in content
+
+                  var upperBound = parseInt('1');
+                  if (upperBound >= 0) {
+                    slicesOfContent = slicesOfContent.slice(0, upperBound);
+                  }
+
+                  // highlight title and content
+
+                  function highlightKeyword(text, slice) {
+                    var result = '';
+                    var prevEnd = slice.start;
+                    slice.hits.forEach(function (hit) {
+                      result += text.substring(prevEnd, hit.position);
+                      var end = hit.position + hit.length;
+                      result += '<b class="search-keyword">' + text.substring(hit.position, end) + '</b>';
+                      prevEnd = end;
+                    });
+                    result += text.substring(prevEnd, slice.end);
+                    return result;
+                  }
+
+                  var resultItem = '';
+
+                  if (slicesOfTitle.length != 0) {
+                    resultItem += "<li><a href='" + articleUrl + "' class='search-result-title'>" + highlightKeyword(title, slicesOfTitle[0]) + "</a>";
+                  } else {
+                    resultItem += "<li><a href='" + articleUrl + "' class='search-result-title'>" + title + "</a>";
+                  }
+
+                  slicesOfContent.forEach(function (slice) {
+                    resultItem += "<a href='" + articleUrl + "'>" +
+                      "<p class=\"search-result\">" + highlightKeyword(content, slice) +
+                      "...</p>" + "</a>";
+                  });
+
+                  resultItem += "</li>";
+                  resultItems.push({
+                    item: resultItem,
+                    searchTextCount: searchTextCount,
+                    hitCount: hitCount,
+                    id: resultItems.length
+                  });
+                }
+              })
+            };
+            if (keywords.length === 1 && keywords[0] === "") {
+              resultContent.innerHTML = '<div id="no-result"><i class="fa fa-search fa-5x" /></div>'
+            } else if (resultItems.length === 0) {
+              resultContent.innerHTML = '<div id="no-result"><i class="fa fa-frown-o fa-5x" /></div>'
+            } else {
+              resultItems.sort(function (resultLeft, resultRight) {
+                if (resultLeft.searchTextCount !== resultRight.searchTextCount) {
+                  return resultRight.searchTextCount - resultLeft.searchTextCount;
+                } else if (resultLeft.hitCount !== resultRight.hitCount) {
+                  return resultRight.hitCount - resultLeft.hitCount;
+                } else {
+                  return resultRight.id - resultLeft.id;
+                }
+              });
+              var searchResultList = '<ul class=\"search-result-list\">';
+              resultItems.forEach(function (result) {
+                searchResultList += result.item;
+              })
+              searchResultList += "</ul>";
+              resultContent.innerHTML = searchResultList;
+            }
+          }
+
+          if ('auto' === 'auto') {
+            input.addEventListener('input', inputEventFunction);
+          } else {
+            $('.search-icon').click(inputEventFunction);
+            input.addEventListener('keypress', function (event) {
+              if (event.keyCode === 13) {
+                inputEventFunction();
+              }
+            });
+          }
+
+          // remove loading animation
+          $(".local-search-pop-overlay").remove();
+          $('body').css('overflow', '');
+
+          proceedsearch();
+        }
+      });
+    }
+
+    // handle and trigger popup window;
+    $('.popup-trigger').click(function(e) {
+      e.stopPropagation();
+      if (isfetched === false) {
+        searchFunc(path, 'local-search-input', 'local-search-result');
+      } else {
+        proceedsearch();
+      };
+    });
+
+    $('.popup-btn-close').click(onPopupClose);
+    $('.popup').click(function(e){
+      e.stopPropagation();
+    });
+    $(document).on('keyup', function (event) {
+      var shouldDismissSearchPopup = event.which === 27 &&
+        $('.search-popup').is(':visible');
+      if (shouldDismissSearchPopup) {
+        onPopupClose();
+      }
+    });
+  </script>
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+  
+
+  
+  
+
+  
+    
+      <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"]  ],
+        processEscapes: true,
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      TeX: {equationNumbers: { autoNumber: "AMS" }}
+    });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Queue(function() {
+      var all = MathJax.Hub.getAllJax(), i;
+        for (i=0; i < all.length; i += 1) {
+          all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+</script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+
+    
+  
+
+
+  
+  
+  
+  <!-- <script src="/lib/needsharebutton/needsharebutton.js"></script> -->
+  <script src="//cdn.jsdelivr.net/gh/theme-next/theme-next-needmoreshare2@1/needsharebutton.min.js"></script>
+
+  <script>
+    
+      pbOptions = {};
+      
+          pbOptions.iconStyle = "default";
+      
+          pbOptions.boxForm = "horizontal";
+      
+          pbOptions.position = "topCenter";
+      
+          pbOptions.networks = "Weibo,Wechat,Douban,QQZone,Twitter,Facebook";
+      
+      new needShareButton('#needsharebutton-postbottom', pbOptions);
+    
+    
+  </script>
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+</body>
+</html>

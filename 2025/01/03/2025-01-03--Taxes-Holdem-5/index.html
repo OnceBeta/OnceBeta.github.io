@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+<html class="theme-next gemini use-motion" lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2"/>
+<meta name="theme-color" content="#222">
+
+
+
+  
+  
+  <!-- <link rel="stylesheet" href="/lib/needsharebutton/needsharebutton.css"> -->
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/gh/theme-next/theme-next-needmoreshare2@1/needsharebutton.min.css">
+
+
+
+
+
+
+
+
+
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="/lib/font-awesome/css/font-awesome.min.css?v=4.6.2" rel="stylesheet" type="text/css" />
+
+<link href="/css/main.css?v=6.5.0" rel="stylesheet" type="text/css" />
+
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png?v=6.5.0">
+
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icon/icon-32x32.png?v=6.5.0">
+
+
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/icon/icon-16x16.png?v=6.5.0">
+
+
+  <link rel="mask-icon" href="/images/logo.svg?v=6.5.0" color="#222">
+
+
+
+
+
+
+
+
+
+<script type="text/javascript" id="hexo.configurations">
+  var NexT = window.NexT || {};
+  var CONFIG = {
+    root: '',
+    scheme: 'Gemini',
+    version: '6.5.0',
+    sidebar: {"position":"left","display":"post","offset":12,"b2t":false,"scrollpercent":false,"onmobile":false},
+    fancybox: false,
+    fastclick: false,
+    lazyload: false,
+    tabs: true,
+    motion: {"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},
+    algolia: {
+      applicationID: '',
+      apiKey: '',
+      indexName: '',
+      hits: {"per_page":10},
+      labels: {"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}
+    }
+  };
+</script>
+
+
+  
+
+
+
+<meta name="baidu-site-verification" content="codeva-aFHa6yIe9q" />
+
+
+  <meta name="description" content="引子在上一篇里，我们谈到了博弈论最优打法(Game Theory Optimal, GTO)与剥削策略的缘起与分野，并留下了一个自然的追问：GTO既然是用数学证明的最优策略，那么它到底建立在哪些可以量化的数据之上？ 但事实上，GTO并非一句空泛的「平衡」口号，而是由一串相互咬合的数值支撑起来的精密体系。本文要做的，就是把这套体系里最常用的几个前置概念——最小防守频率、底池赔率、隐含赔率、权益与期望">
+<meta property="og:type" content="article">
+<meta property="og:title" content="德州扑克(五)：德州扑克GTO入门——常用的数据">
+<meta property="og:url" content="http://once4623.site/2025/01/03/2025-01-03--Taxes-Holdem-5/index.html">
+<meta property="og:site_name" content="醉仙阁">
+<meta property="og:description" content="引子在上一篇里，我们谈到了博弈论最优打法(Game Theory Optimal, GTO)与剥削策略的缘起与分野，并留下了一个自然的追问：GTO既然是用数学证明的最优策略，那么它到底建立在哪些可以量化的数据之上？ 但事实上，GTO并非一句空泛的「平衡」口号，而是由一串相互咬合的数值支撑起来的精密体系。本文要做的，就是把这套体系里最常用的几个前置概念——最小防守频率、底池赔率、隐含赔率、权益与期望">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2025-01-03T09:33:12.000Z">
+<meta property="article:modified_time" content="2026-12-06T19:19:42.847Z">
+<meta property="article:author" content="OnceBeta">
+<meta property="article:tag" content="醉仙阁杂谈">
+<meta property="article:tag" content="Game">
+<meta property="article:tag" content="Poker">
+<meta name="twitter:card" content="summary">
+
+
+
+  <link rel="alternate" href="/atom.xml" title="醉仙阁" type="application/atom+xml" />
+
+
+
+
+  <link rel="canonical" href="http://once4623.site/2025/01/03/2025-01-03--Taxes-Holdem-5/"/>
+
+
+
+<script type="text/javascript" id="page.configurations">
+  CONFIG.page = {
+    sidebar: "",
+  };
+</script>
+
+  <title>德州扑克(五)：德州扑克GTO入门——常用的数据 | 醉仙阁</title>
+  
+
+
+
+
+
+
+
+
+
+
+
+  <noscript>
+  <style type="text/css">
+    .use-motion .motion-element,
+    .use-motion .brand,
+    .use-motion .menu-item,
+    .sidebar-inner,
+    .use-motion .post-block,
+    .use-motion .pagination,
+    .use-motion .comments,
+    .use-motion .post-header,
+    .use-motion .post-body,
+    .use-motion .collection-title { opacity: initial; }
+
+    .use-motion .logo,
+    .use-motion .site-title,
+    .use-motion .site-subtitle {
+      opacity: initial;
+      top: initial;
+    }
+
+    .use-motion {
+      .logo-line-before i { left: initial; }
+      .logo-line-after i { right: initial; }
+    }
+  </style>
+</noscript>
+
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 6.3.0"></head>
+
+<body itemscope itemtype="http://schema.org/WebPage" lang="zh-CN">
+
+  
+  
+    
+  
+
+  <div class="container sidebar-position-left page-post-detail">
+    <div class="headband"></div>
+
+    <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-wrapper">
+  <div class="site-meta ">
+    
+
+    <div class="custom-logo-site-title">
+      <a href="/" class="brand" rel="start">
+        <span class="logo-line-before"><i></i></span>
+        <span class="site-title">醉仙阁</span>
+        <span class="logo-line-after"><i></i></span>
+      </a>
+    </div>
+    
+      
+        <p class="site-subtitle">孤亭一座，美酒一盏；故人一梦，笙歌一曲。</p>
+      
+    
+  </div>
+
+  <div class="site-nav-toggle">
+    <button aria-label="切换导航栏">
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+    </button>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  
+    <ul id="menu" class="menu">
+      
+        
+        
+        
+          
+          <li class="menu-item menu-item-home">
+    <a href="/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-home"></i> <br />首页</a>
+  </li>
+        
+        
+        
+          
+          <li class="menu-item menu-item-about">
+    <a href="/about/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-user"></i> <br />关于</a>
+  </li>
+        
+        
+        
+          
+          <li class="menu-item menu-item-tags">
+    <a href="/tags/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-tags"></i> <br />标签</a>
+  </li>
+        
+        
+        
+          
+          <li class="menu-item menu-item-categories">
+    <a href="/categories/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-th"></i> <br />分类</a>
+  </li>
+        
+        
+        
+          
+          <li class="menu-item menu-item-archives">
+    <a href="/archives/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-archive"></i> <br />归档</a>
+  </li>
+        
+        
+        
+          
+          <li class="menu-item menu-item-notes">
+    <a href="/notes/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-edit"></i> <br />札记</a>
+  </li>
+
+      
+      
+        <li class="menu-item menu-item-search">
+          
+            <a href="javascript:;" class="popup-trigger">
+          
+            
+              <i class="menu-item-icon fa fa-search fa-fw"></i> <br />搜索</a>
+        </li>
+      
+    </ul>
+  
+
+  
+
+  
+    <div class="site-search">
+      
+  <div class="popup search-popup local-search-popup">
+  <div class="local-search-header clearfix">
+    <span class="search-icon">
+      <i class="fa fa-search"></i>
+    </span>
+    <span class="popup-btn-close">
+      <i class="fa fa-times-circle"></i>
+    </span>
+    <div class="local-search-input-wrapper">
+      <input autocomplete="off"
+             placeholder="搜索..." spellcheck="false"
+             type="text" id="local-search-input">
+    </div>
+  </div>
+  <div id="local-search-result"></div>
+</div>
+
+
+
+    </div>
+  
+</nav>
+
+
+
+  
+
+<script src="//cdn.bootcss.com/jquery/3.2.1/jquery.min.js"></script>
+
+<script language="javascript" src="/plugin/clicking.js"></script>
+
+</div>
+    </header>
+
+    
+
+
+    <main id="main" class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+            
+
+          
+          <div id="content" class="content">
+            
+
+  <div id="posts" class="posts-expand">
+    
+
+  
+
+  
+  
+  
+
+  
+
+  <article class="post post-type-normal" itemscope itemtype="http://schema.org/Article">
+  
+  
+  
+  <div class="post-block">
+    <link itemprop="mainEntityOfPage" href="http://once4623.site/2025/01/03/2025-01-03--Taxes-Holdem-5/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="name" content="OnceBeta">
+      <meta itemprop="description" content="">
+      <meta itemprop="image" content="/images/avatar.gif">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="醉仙阁">
+    </span>
+
+    
+      <header class="post-header">
+
+        
+        
+          <h1 class="post-title" itemprop="name headline">德州扑克(五)：德州扑克GTO入门——常用的数据
+              
+            
+          </h1>
+        
+
+        <div class="post-meta">
+          <span class="post-time">
+
+            
+            
+            
+
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">发表于</span>
+              
+
+              
+                
+              
+
+              <time title="创建时间：2025-01-03 17:33:12" itemprop="dateCreated datePublished" datetime="2025-01-03T17:33:12+08:00">2025-01-03</time>
+            
+
+            
+          </span>
+
+          
+            <span class="post-category" >
+            
+              <span class="post-meta-divider">|</span>
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-folder-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">分类于</span>
+              
+              
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing"><a href="/categories/Poker/" itemprop="url" rel="index"><span itemprop="name">Poker</span></a></span>
+
+                
+                
+              
+            </span>
+          
+
+          
+            
+              <span class="post-comments-count">
+                <span class="post-meta-divider">|</span>
+                <span class="post-meta-item-icon">
+                  <i class="fa fa-comment-o"></i>
+                </span>
+                <a href="/2025/01/03/2025-01-03--Taxes-Holdem-5/#comments" itemprop="discussionUrl">
+                  <span class="post-meta-item-text">评论数：</span> <span class="post-comments-count valine-comment-count" data-xid="/2025/01/03/2025-01-03--Taxes-Holdem-5/" itemprop="commentCount"></span>
+                </a>
+              </span>
+            
+          
+
+          
+          
+
+          
+
+          
+            <div class="post-symbolscount">
+              
+
+              
+                <span class="post-meta-item-icon">
+                  <i class="fa fa-file-word-o"></i>
+                </span>
+                
+                  <span class="post-meta-item-text">本文字数：</span>
+                
+                <span title="本文字数">6.1k</span>
+              
+
+              
+                <span class="post-meta-divider">|</span>
+              
+
+              
+                <span class="post-meta-item-icon">
+                  <i class="fa fa-clock-o"></i>
+                </span>
+                
+                  <span class="post-meta-item-text">阅读时长 &asymp;</span>
+                
+                <span title="阅读时长">6 分钟</span>
+              
+            </div>
+          
+
+          
+
+        </div>
+      </header>
+    
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+      
+
+      
+        <h1 id="引子"><a href="#引子" class="headerlink" title="引子"></a>引子</h1><p>在上一篇里，我们谈到了博弈论最优打法(Game Theory Optimal, GTO)与剥削策略的缘起与分野，并留下了一个自然的追问：GTO既然是用数学证明的最优策略，那么它到底建立在哪些可以量化的数据之上？</p>
+<p>但事实上，GTO并非一句空泛的「平衡」口号，而是由一串相互咬合的数值支撑起来的精密体系。本文要做的，就是把这套体系里最常用的几个前置概念——最小防守频率、底池赔率、隐含赔率、权益与期望值——逐一讲清楚，作为进入GTO世界的第一级台阶。<span id="more"></span></p>
+<h1 id="最小防守频率"><a href="#最小防守频率" class="headerlink" title="最小防守频率"></a>最小防守频率</h1><p>最小防守频率(Minimum Defense Frequency, MDF)回答的是一个极其具体的问题：面对对手的下注，我们至少要跟注或加注多频繁，才能让他无法靠无脑诈唬(Bluff)获利？</p>
+<p>它的逻辑起点，是进攻方的一条「诈唬盈亏线」。设想庄位(BTN)开池、大盲(BB)跟注防守后形成的单次加注底池，底池大小为7.5BB。翻牌圈庄位持续下注(C-bet)2.5BB。设大盲有 $\alpha$ 的概率盖牌放弃，则庄位这一次C-bet的期望值(Expected Value, EV)为：</p>
+<script type="math/tex; mode=display">
+\mathrm{EV(C\text{-}bet)} = 7.5\,\mathrm{BB}\cdot\alpha - 2.5\,\mathrm{BB}\cdot(1-\alpha)</script><p>这个式子读起来很直白：大盲盖牌时，庄位白捡整个底池7.5BB；大盲不盖牌时，庄位这2.5BB下注就打了水漂。若 $\mathrm{EV}&gt;0$，意味着长期而言庄位只要闭着眼睛下注就能从大盲身上榨取价值，那么大盲就在翻牌圈白白损失了对应的底池权益。</p>
+<p>要堵住这个漏洞，大盲的盖牌频率 $\alpha$ 必须低到使上式恰好为0。令 $\mathrm{EV}=0$，解得：</p>
+<script type="math/tex; mode=display">
+\alpha = \frac{2.5}{7.5+2.5} = 25\%</script><p>也就是说，大盲最多只能盖掉25%的牌，剩下至少75%必须用来跟注或加注防守。这个「恰好让进攻方诈唬无利可图」的最低防守比例，就是最小防守频率：</p>
+<script type="math/tex; mode=display">
+\mathrm{MDF} = 1-\alpha = 75\%</script><p>值得注意的是，MDF的分子分母恰好构成一个普遍规律：当对手下注 $b$ 进入底池 $p$ 时，防守方的 $\mathrm{MDF} = \dfrac{p}{p+b}$，即「底池在下注后总底池中所占的比例」。下注越重，防守方需要防守的频率越低；下注越轻，越不能轻易弃牌。</p>
+<h1 id="底池赔率"><a href="#底池赔率" class="headerlink" title="底池赔率"></a>底池赔率</h1><p>与MDF相呼应、却站在防守方视角的另一个概念，是底池赔率(Pot Odds, PO)。它衡量的是：跟注的成本，相对跟注后能赢取的底池，是否划算。</p>
+<blockquote>
+<p>底池赔率：$\mathrm{PO} = \dfrac{\text{跟注筹码量}}{\text{跟注筹码量} + \text{当前底池筹码量}}$</p>
+</blockquote>
+<p>举例来说，若底池为50BB，进攻方下注50BB，底池变为100BB；此时防守方若跟注，需要再投入50BB，去争夺一个 $100+50=150$ BB的总底池。于是留给他的底池赔率为：</p>
+<script type="math/tex; mode=display">
+\mathrm{PO} = \frac{50}{50+100} = \frac{1}{3} \approx 33\%</script><p>这33%就是跟注的「盈亏分界权益」：只要防守方当前的权益高于33%，跟注在长期就是正期望的；低于33%，则应当盖牌。底池赔率与权益的这场比较，是牌桌上最频繁、也最基础的一次决策运算——我们在下一篇谈「权益」时还会再回到它。</p>
+<h1 id="隐含赔率"><a href="#隐含赔率" class="headerlink" title="隐含赔率"></a>隐含赔率</h1><p>然而，纯底池赔率只盯着「眼前这个底池」，它默认跟注之后双方再无筹码往来。现实中，听牌(Draw)击中后往往还能从对手那里榨取更多价值。把这部分「超出当前底池、未来可能流入」的价值也折进赔率，就得到了隐含赔率(Implied Odds)。</p>
+<p>听牌的价值，从来不只是眼前底池的那一份。翻牌圈或转牌圈，我们持一手听牌面对下注时，固然可以用底池赔率判断当下是否划算；但更关键的是，一旦击中，对手往往还会继续支付——无论是因为他拿着成牌不愿相信我们中了，还是因为底池已经大到难以脱身。这部分额外的、潜伏在「隐含」里的价值，正是隐含赔率所要度量的。</p>
+<p>翻牌前，隐含赔率最经典的用武之地是小口袋对，即22至66。这类手牌在翻牌后绝大多数时候都会遇到帽子(被更大的牌盖住)，几乎没有靠牌力本身赢下底池的机会，它们的全部指望，都押在翻牌圈击中暗三条(Set)上。而击中暗三条后，通常能诱使对手用顶对、超对等强牌支付一大笔。因此，能否入池游戏小口袋对，本质上是在问：击中暗三条时赢下的那个大底池，是否足以覆盖绝大多数时候「没击中、被迫弃牌」的损失。这正是隐含赔率要回答的问题。</p>
+<p>反向隐含赔率(Reverse Implied Odds)则把同一逻辑倒转过来：有些局面里，我们虽然眼下领先、或即将击中，可一旦继续投入，反而可能撞上对手更隐蔽的强牌而倒输更多。被压制的踢脚、撞上更大暗三条的小三条，都是典型的「反向隐含赔率陷阱」。它提醒我们：有些时候，弃牌不是软弱，而是对「未来可能流出的筹码」的清醒估算。</p>
+<h1 id="权益"><a href="#权益" class="headerlink" title="权益"></a>权益</h1><p>绕了这么一大圈，最终还是要落到那个更根本的量上——权益(Equity)。</p>
+<blockquote>
+<p>权益：摊牌到河牌(River)时，某位玩家（或某一范围的手牌）能从底池中赢得的期望份额，通常以百分数表示。</p>
+</blockquote>
+<p>权益与胜率的区别，正在于它比胜率多了一个维度：它既可以在「手牌对手牌」的层面计算，也可以在「手牌对范围」「范围对范围」的层面计算。这一层层展开，恰好对应着德州扑克理解的三个深度。</p>
+<p>最浅的一层，是手牌对手牌。比如我们已知对手拿A A、自己拿7♥8♥，翻牌前全下，便能精确算出自己约两成的权益——这是所有概率表、所有「翻前跑马」胜率的来源。</p>
+<p>更深的一层，是手牌对范围。真实的牌局里，我们永远看不见对手的底牌，只能把他放进一个范围里。此时问「我的A K有多少权益」，就必须针对对手「可能开池加注的所有手牌」去加权平均，而不是针对某一手具体的牌。</p>
+<p>最深的一层，是范围对范围。当我们不仅不知道对手的手牌，连「自己将来会用什么范围在什么节点采取什么行动」也纳入通盘考虑时，德州扑克就彻底变成了范围与范围之间的对抗。这第三层，正是GTO的全部前提——它不在乎某一手牌，而在乎整个范围的长期均衡。</p>
+<h1 id="期望值"><a href="#期望值" class="headerlink" title="期望值"></a>期望值</h1><p>有了权益，就有了评价一个决策好坏的最后标尺——期望值(Expected Value, EV)。</p>
+<blockquote>
+<p>期望值：一个决策在数学上的期望结果，即长期执行该决策，平均每次预期赢得或输掉的筹码量。</p>
+</blockquote>
+<p>这里有一个极容易混淆、却又至关重要的认知：德州扑克并不是「摊牌到河牌再比大小」的游戏。权益(尤其是翻牌前的原始胜率)只是一个静态的起点，它描述的是「如果一路过牌到底」会发生什么；而现实中，双方会不断下注、加注、弃牌，每一手牌最终实现出来的价值，往往与其原始权益相去甚远。</p>
+<p>在求解器(Solver)软件中，算法正是沿着这个逻辑运作的：它模拟每一条街、每一个行动，让双方不断迭代、互相剥削，尽可能从对方身上多争取底池份额，直到达到某个计算精度时，任何一方都无法再通过单方面改变策略来提高自己的EV——此时解出的，就是双方在该博弈关系下的最优策略。</p>
+<h2 id="权益实现"><a href="#权益实现" class="headerlink" title="权益实现"></a>权益实现</h2><p>原始权益与最终价值之间的那道鸿沟，引出了权益实现(Equity Realization)这一关键概念。</p>
+<p>设想一个翻牌前只能「全下或弃牌」的场景。即便我们拿到最差的起手牌27o，面对对手的A A，也仍有约12.6%的原始权益。但我们永远都不会用27o去全下或跟注对手的全下，只会弃牌——于是这12.6%的底池份额，我们一分也拿不到。反过来，A A却几乎每次都能兑现、甚至超额兑现它本来的权益。</p>
+<p>再看一个更细腻的例子。我们手持22，对手持A Ks，翻牌发出Q96彩虹面。若双方一路过牌到河牌摊牌，22约有71.7%的权益——可这个漂亮数字，是建立在「对手完全不下注」的假设之上的。现实中，只要转牌、河牌没有发出2，对手在任意一条街一下注，我们大概率只能被迫弃牌，EV趋近于0。对手的这个下注，正是所谓「下注剥夺权益」(Bet for Denying Equity)，其目的就是阻止我们通过免费过牌摊牌，兑现那份本属于我们的权益。</p>
+<p>由此，权益实现可以用一个比值来度量：</p>
+<script type="math/tex; mode=display">
+\mathrm{EQR} = \frac{\mathrm{EV}}{\mathrm{Pot} \times \mathrm{Equity}}</script><p>其中 $\mathrm{Pot}$ 为底池大小，$\mathrm{Equity}$ 为原始权益。EQR大于1，意味着我们实现了超过原始权益的价值；EQR趋近于0，则意味着原始权益几乎全部落空。而「预期胜率」，即 $\mathrm{EV}$ 除以底池筹码量，则是从另一个角度对同一结果的度量。</p>
+<h1 id="权益曲线"><a href="#权益曲线" class="headerlink" title="权益曲线"></a>权益曲线</h1><p>明白了权益与范围的关系，我们就能把整个范围的强弱「画」出来，这就是权益曲线(Equity Curve)。</p>
+<blockquote>
+<p>权益曲线：将一个玩家范围中的所有手牌，按胜率从高到低排序，再以「牌力强度」为横轴、「累计权益」为纵轴绘制而成的曲线。</p>
+</blockquote>
+<p>它的意义在于，把「范围对抗」这个抽象概念变成一幅可以直视的图景。德州扑克的实际对抗中，双方走某条行动路线的手牌，永远不是一个孤立的点，而是一整段范围；在摊牌之前，我们既看不到对手的牌，对手也看不到我们的牌。因此，比较两条权益曲线的高低，就成了判断「谁的整个范围更强」的直观手段。</p>
+<h2 id="范围优势"><a href="#范围优势" class="headerlink" title="范围优势"></a>范围优势</h2><p>举例来说，在大盲冷跟庄位开池形成的单次加注底池中，若翻牌发出27K彩虹面，双方的权益曲线大致如文献中所绘。可以看到，庄位的权益曲线整条压在大盲之上——这意味着，无论看超强牌、中等牌还是垃圾牌，庄位的每一档牌力都全面领先大盲。此时我们便说，庄位拥有范围优势(Range Advantage)。</p>
+<p>拥有范围优势时的GTO对策，是「全范围小注」：用很小的注码给对手整个范围施压，让他在劣势范围内艰难抉择，从而系统性地兑现并扩大这份优势。</p>
+<h2 id="坚果优势"><a href="#坚果优势" class="headerlink" title="坚果优势"></a>坚果优势</h2><p>又比如，同样是大盲冷跟庄位开池的单次加注底池，翻牌发出AK5彩虹面。这个牌面的顶端牌力是AA、KK、55、AK、A5、K5。关键在于：庄位几乎会拿所有这些牌开池加注，而大盲的防守范围里却几乎没有AA、KK与AK——因为这三手牌在翻牌前通常会做3-Bet，不会以冷跟的方式留在大盲手里。</p>
+<p>于是，在顶端牌力的对比上，庄位对大盲形成了压倒性的优势，这即是坚果优势(Nut Advantage)。当一个玩家握有坚果优势时，GTO建议的策略截然不同：通过大注甚至超池下注来构筑底池、榨取价值——因为我们手里有对手不可能持有的最强牌，下注越大，越能把对手逼进「要么弃牌、要么用次强牌付费」的两难。</p>
+<h1 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h1><p>至此，我们把GTO入门所需的几个常用数据串成了一条线：最小防守频率告诉我们「面对下注该守多勤」，底池赔率与隐含赔率告诉我们「跟注到底划不划算」，权益与期望值告诉我们「一手牌、一个范围到底值多少」，而权益曲线与坚果优势，则把这一切汇总成对整个范围的全局判断。</p>
+<p>这些概念看似零散，实则环环相扣：MDF的分子分母，正与底池赔率互为表里；权益是底池赔率比较的基准，又是期望值与权益实现的上游；范围优势与坚果优势，则直接决定了GTO在具体牌面下的下注尺度。GTO之所以能成为扑克的圭臬，正因为它不是一句口号，而是这一套可以逐格计算、逐层推演的数据体系。</p>
+<p>当然，这些还只是「入门」。真正的GTO，是让求解器在这套数据上日夜迭代、逼近纳什均衡的艺术。而理解这些前置概念，恰是我们看懂那幅图景、乃至亲手驾驭它的第一步。</p>
+
+      
+    </div>
+
+    
+
+    
+    
+    
+
+    
+
+    
+      <div>
+        <div style="padding: 10px 0; margin: 20px auto; width: 90%; text-align: center;">
+  <div></div>
+  <button id="rewardButton" disable="enable" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display='block';} else {qr.style.display='none'}">
+    <span>打赏</span>
+  </button>
+  <div id="QR" style="display: none;">
+
+    
+      <div id="wechat" style="display: inline-block">
+        <img id="wechat_qr" src="/images/rewards/wechatpay.jpg" alt="OnceBeta 微信支付"/>
+        <p>微信支付</p>
+      </div>
+    
+
+    
+      <div id="alipay" style="display: inline-block">
+        <img id="alipay_qr" src="/images/rewards/alipay.jpg" alt="OnceBeta 支付宝"/>
+        <p>支付宝</p>
+      </div>
+    
+
+    
+
+  </div>
+</div>
+
+      </div>
+    
+
+    
+
+    <footer class="post-footer">
+      
+        <div class="post-tags">
+          
+            <a href="/tags/%E9%86%89%E4%BB%99%E9%98%81%E6%9D%82%E8%B0%88/" rel="tag"># 醉仙阁杂谈</a>
+          
+            <a href="/tags/Game/" rel="tag"># Game</a>
+          
+            <a href="/tags/Poker/" rel="tag"># Poker</a>
+          
+        </div>
+      
+
+      
+      
+        <div class="post-widgets">
+        
+
+        
+
+        
+          
+          <div class="social_share">
+            
+            
+               <div id="needsharebutton-postbottom">
+                 <span class="btn">
+                    <i class="fa fa-share-alt" aria-hidden="true"></i>
+                 </span>
+               </div>
+            
+          </div>
+        
+        </div>
+      
+      
+
+      
+        <div class="post-nav">
+          <div class="post-nav-next post-nav-item">
+            
+              <a href="/2024/12/31/2024-12-31--Taxes-Holdem-4/" rel="next" title="德州扑克(四)：德州扑克打法与理论的发展历程">
+                <i class="fa fa-chevron-left"></i> 德州扑克(四)：德州扑克打法与理论的发展历程
+              </a>
+            
+          </div>
+
+          <span class="post-nav-divider"></span>
+
+          <div class="post-nav-prev post-nav-item">
+            
+              <a href="/2025/01/12/2025-01-12--Taxes-Holdem-6/" rel="prev" title="德州扑克(六)：权益">
+                德州扑克(六)：权益 <i class="fa fa-chevron-right"></i>
+              </a>
+            
+          </div>
+        </div>
+      
+
+      
+      
+    </footer>
+  </div>
+  
+  
+  
+  </article>
+
+
+  </div>
+
+
+          </div>
+          
+
+  
+    <div class="comments" id="comments">
+    </div>
+  
+
+
+
+        </div>
+        
+          
+  
+  <div class="sidebar-toggle">
+    <div class="sidebar-toggle-line-wrap">
+      <span class="sidebar-toggle-line sidebar-toggle-line-first"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-middle"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-last"></span>
+    </div>
+  </div>
+
+  <aside id="sidebar" class="sidebar">
+    
+    <div class="sidebar-inner">
+
+      
+
+      
+        <ul class="sidebar-nav motion-element">
+          <li class="sidebar-nav-toc sidebar-nav-active" data-target="post-toc-wrap">
+            文章目录
+          </li>
+          <li class="sidebar-nav-overview" data-target="site-overview-wrap">
+            站点概览
+          </li>
+        </ul>
+      
+
+      <section class="site-overview-wrap sidebar-panel">
+        <div class="site-overview">
+          <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+            
+              <p class="site-author-name" itemprop="name">OnceBeta</p>
+              <p class="site-description motion-element" itemprop="description"></p>
+          </div>
+
+          
+            <nav class="site-state motion-element">
+              
+                <div class="site-state-item site-state-posts">
+                
+                  <a href="/archives/%20%7C%7C%20archive">
+                
+                    <span class="site-state-item-count">84</span>
+                    <span class="site-state-item-name">日志</span>
+                  </a>
+                </div>
+              
+
+              
+                
+                
+                <div class="site-state-item site-state-categories">
+                  <a href="/categories/index.html">
+                    
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                    <span class="site-state-item-count">19</span>
+                    <span class="site-state-item-name">分类</span>
+                  </a>
+                </div>
+              
+
+              
+                
+                
+                <div class="site-state-item site-state-tags">
+                  <a href="/tags/index.html">
+                    
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                    <span class="site-state-item-count">58</span>
+                    <span class="site-state-item-name">标签</span>
+                  </a>
+                </div>
+              
+            </nav>
+          
+
+          
+            <div class="feed-link motion-element">
+              <a href="/atom.xml" rel="alternate">
+                <i class="fa fa-rss"></i>
+                RSS
+              </a>
+            </div>
+          
+
+          
+            <div class="links-of-author motion-element">
+              
+                <span class="links-of-author-item">
+                  <a href="https://github.com/oncebeta" target="_blank" title="GitHub"><i class="fa fa-fw fa-github"></i>GitHub</a>
+                  
+                </span>
+              
+                <span class="links-of-author-item">
+                  <a href="mailto:oncebeta@hotmail.com" target="_blank" title="E-Mail"><i class="fa fa-fw fa-envelope"></i>E-Mail</a>
+                  
+                </span>
+              
+            </div>
+          
+
+          
+          
+
+          
+          
+
+          
+            
+          
+          
+
+        </div>
+      </section>
+
+      
+      <!--noindex-->
+        <section class="post-toc-wrap motion-element sidebar-panel sidebar-panel-active">
+          <div class="post-toc">
+
+            
+              
+            
+
+            
+              <div class="post-toc-content"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%BC%95%E5%AD%90"><span class="nav-number">1.</span> <span class="nav-text">引子</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%9C%80%E5%B0%8F%E9%98%B2%E5%AE%88%E9%A2%91%E7%8E%87"><span class="nav-number">2.</span> <span class="nav-text">最小防守频率</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%BA%95%E6%B1%A0%E8%B5%94%E7%8E%87"><span class="nav-number">3.</span> <span class="nav-text">底池赔率</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%9A%90%E5%90%AB%E8%B5%94%E7%8E%87"><span class="nav-number">4.</span> <span class="nav-text">隐含赔率</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%9D%83%E7%9B%8A"><span class="nav-number">5.</span> <span class="nav-text">权益</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%9C%9F%E6%9C%9B%E5%80%BC"><span class="nav-number">6.</span> <span class="nav-text">期望值</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9D%83%E7%9B%8A%E5%AE%9E%E7%8E%B0"><span class="nav-number">6.1.</span> <span class="nav-text">权益实现</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%9D%83%E7%9B%8A%E6%9B%B2%E7%BA%BF"><span class="nav-number">7.</span> <span class="nav-text">权益曲线</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%8C%83%E5%9B%B4%E4%BC%98%E5%8A%BF"><span class="nav-number">7.1.</span> <span class="nav-text">范围优势</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9D%9A%E6%9E%9C%E4%BC%98%E5%8A%BF"><span class="nav-number">7.2.</span> <span class="nav-text">坚果优势</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">8.</span> <span class="nav-text">总结</span></a></li></ol></div>
+            
+
+          </div>
+        </section>
+      <!--/noindex-->
+      
+
+      
+
+    </div>
+  </aside>
+
+
+        
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="footer-inner">
+        <div class="copyright"> &copy; 2017 – <span itemprop="copyrightYear">2026</span>
+  <span class="with-love" id="animate">
+    <i class="fa fa-user"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">OnceBeta</span>
+
+  
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-area-chart"></i>
+    </span>
+    
+    <span title="站点总字数">237k</span>
+  
+
+  
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    
+    <span title="站点阅读时长">3:35</span>
+  
+</div>
+
+
+
+
+  <div class="powered-by">由 <a class="theme-link" target="_blank" href="https://hexo.io">Hexo</a> 强力驱动 v6.3.0</div>
+
+
+
+  <span class="post-meta-divider">|</span>
+
+
+
+  <div class="theme-info">主题 – <a class="theme-link" target="_blank" href="https://theme-next.org">NexT.Gemini</a> v6.5.0</div>
+
+
+
+  <div class="footer-custom">Hosted by <a target="_blank" rel="external nofollow" href="https://github.com"><b>Github Pages</b></a></div>
+
+
+        
+<div class="busuanzi-count">
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+  
+    <span class="site-uv" title="总访客量">
+      <i class="fa fa-user"></i>
+      <span>328</span><span class="busuanzi-value" id="busuanzi_value_site_uv" style="position: relative; top: 0px; left: -5px"></span>
+    </span>
+  
+
+  
+</div>
+
+
+
+
+
+
+
+
+
+        
+      </div>
+    </footer>
+
+    
+      <div class="back-to-top">
+        <i class="fa fa-arrow-up"></i>
+        
+      </div>
+    
+
+    
+	
+    
+
+    
+  </div>
+
+  
+
+<script type="text/javascript">
+  if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
+    window.Promise = null;
+  }
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <script type="text/javascript" src="/lib/jquery/index.js?v=2.1.3"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/velocity/velocity.min.js?v=1.2.1"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/velocity/velocity.ui.min.js?v=1.2.1"></script>
+  
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/utils.js?v=6.5.0"></script>
+
+  <script type="text/javascript" src="/js/src/motion.js?v=6.5.0"></script>
+
+
+
+  
+  
+
+
+  <script type="text/javascript" src="/js/src/affix.js?v=6.5.0"></script>
+
+  <script type="text/javascript" src="/js/src/schemes/pisces.js?v=6.5.0"></script>
+
+
+
+  
+  <script type="text/javascript" src="/js/src/scrollspy.js?v=6.5.0"></script>
+<script type="text/javascript" src="/js/src/post-details.js?v=6.5.0"></script>
+
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/bootstrap.js?v=6.5.0"></script>
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+
+  <script src="//cdn1.lncld.net/static/js/3.0.4/av-min.js"></script>
+  
+  
+  <script src="//unpkg.com/valine/dist/Valine.min.js"></script>
+  
+  <script type="text/javascript">
+    var GUEST = ['nick','mail','link'];
+    var guest = 'nick,mail,link';
+    guest = guest.split(',').filter(function (item) {
+      return GUEST.indexOf(item)>-1;
+    });
+    new Valine({
+        el: '#comments' ,
+        verify: false,
+        notify: false,
+        appId: 'A0LxPIblZQraE1pE3wgja77R-gzGzoHsz',
+        appKey: 'FEfFb3db4snjoaypNLO03CBL',
+        placeholder: 'Just go go',
+        avatar:'mm',
+        meta:guest,
+        pageSize:'10' || 10,
+        visitor: false
+    });
+  </script>
+
+
+
+  
+
+  <script type="text/javascript">
+    // Popup Window;
+    var isfetched = false;
+    var isXml = true;
+    // Search DB path;
+    var search_path = "search.xml";
+    if (search_path.length === 0) {
+      search_path = "search.xml";
+    } else if (/json$/i.test(search_path)) {
+      isXml = false;
+    }
+    var path = "/" + search_path;
+    // monitor main search box;
+
+    var onPopupClose = function (e) {
+      $('.popup').hide();
+      $('#local-search-input').val('');
+      $('.search-result-list').remove();
+      $('#no-result').remove();
+      $(".local-search-pop-overlay").remove();
+      $('body').css('overflow', '');
+    }
+
+    function proceedsearch() {
+      $("body")
+        .append('<div class="search-popup-overlay local-search-pop-overlay"></div>')
+        .css('overflow', 'hidden');
+      $('.search-popup-overlay').click(onPopupClose);
+      $('.popup').toggle();
+      var $localSearchInput = $('#local-search-input');
+      $localSearchInput.attr("autocapitalize", "none");
+      $localSearchInput.attr("autocorrect", "off");
+      $localSearchInput.focus();
+    }
+
+    // search function;
+    var searchFunc = function(path, search_id, content_id) {
+      'use strict';
+
+      // start loading animation
+      $("body")
+        .append('<div class="search-popup-overlay local-search-pop-overlay">' +
+          '<div id="search-loading-icon">' +
+          '<i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>' +
+          '</div>' +
+          '</div>')
+        .css('overflow', 'hidden');
+      $("#search-loading-icon").css('margin', '20% auto 0 auto').css('text-align', 'center');
+
+      
+
+      $.ajax({
+        url: path,
+        dataType: isXml ? "xml" : "json",
+        async: true,
+        success: function(res) {
+          // get the contents from search data
+          isfetched = true;
+          $('.popup').detach().appendTo('.header-inner');
+          var datas = isXml ? $("entry", res).map(function() {
+            return {
+              title: $("title", this).text(),
+              content: $("content",this).text(),
+              url: $("url" , this).text()
+            };
+          }).get() : res;
+          var input = document.getElementById(search_id);
+          var resultContent = document.getElementById(content_id);
+          var inputEventFunction = function() {
+            var searchText = input.value.trim().toLowerCase();
+            var keywords = searchText.split(/[\s\-]+/);
+            if (keywords.length > 1) {
+              keywords.push(searchText);
+            }
+            var resultItems = [];
+            if (searchText.length > 0) {
+              // perform local searching
+              datas.forEach(function(data) {
+                var isMatch = false;
+                var hitCount = 0;
+                var searchTextCount = 0;
+                var title = data.title.trim();
+                var titleInLowerCase = title.toLowerCase();
+                var content = data.content.trim().replace(/<[^>]+>/g,"");
+                
+                var contentInLowerCase = content.toLowerCase();
+                var articleUrl = decodeURIComponent(data.url);
+                var indexOfTitle = [];
+                var indexOfContent = [];
+                // only match articles with not empty titles
+                if(title != '') {
+                  keywords.forEach(function(keyword) {
+                    function getIndexByWord(word, text, caseSensitive) {
+                      var wordLen = word.length;
+                      if (wordLen === 0) {
+                        return [];
+                      }
+                      var startPosition = 0, position = [], index = [];
+                      if (!caseSensitive) {
+                        text = text.toLowerCase();
+                        word = word.toLowerCase();
+                      }
+                      while ((position = text.indexOf(word, startPosition)) > -1) {
+                        index.push({position: position, word: word});
+                        startPosition = position + wordLen;
+                      }
+                      return index;
+                    }
+
+                    indexOfTitle = indexOfTitle.concat(getIndexByWord(keyword, titleInLowerCase, false));
+                    indexOfContent = indexOfContent.concat(getIndexByWord(keyword, contentInLowerCase, false));
+                  });
+                  if (indexOfTitle.length > 0 || indexOfContent.length > 0) {
+                    isMatch = true;
+                    hitCount = indexOfTitle.length + indexOfContent.length;
+                  }
+                }
+
+                // show search results
+
+                if (isMatch) {
+                  // sort index by position of keyword
+
+                  [indexOfTitle, indexOfContent].forEach(function (index) {
+                    index.sort(function (itemLeft, itemRight) {
+                      if (itemRight.position !== itemLeft.position) {
+                        return itemRight.position - itemLeft.position;
+                      } else {
+                        return itemLeft.word.length - itemRight.word.length;
+                      }
+                    });
+                  });
+
+                  // merge hits into slices
+
+                  function mergeIntoSlice(text, start, end, index) {
+                    var item = index[index.length - 1];
+                    var position = item.position;
+                    var word = item.word;
+                    var hits = [];
+                    var searchTextCountInSlice = 0;
+                    while (position + word.length <= end && index.length != 0) {
+                      if (word === searchText) {
+                        searchTextCountInSlice++;
+                      }
+                      hits.push({position: position, length: word.length});
+                      var wordEnd = position + word.length;
+
+                      // move to next position of hit
+
+                      index.pop();
+                      while (index.length != 0) {
+                        item = index[index.length - 1];
+                        position = item.position;
+                        word = item.word;
+                        if (wordEnd > position) {
+                          index.pop();
+                        } else {
+                          break;
+                        }
+                      }
+                    }
+                    searchTextCount += searchTextCountInSlice;
+                    return {
+                      hits: hits,
+                      start: start,
+                      end: end,
+                      searchTextCount: searchTextCountInSlice
+                    };
+                  }
+
+                  var slicesOfTitle = [];
+                  if (indexOfTitle.length != 0) {
+                    slicesOfTitle.push(mergeIntoSlice(title, 0, title.length, indexOfTitle));
+                  }
+
+                  var slicesOfContent = [];
+                  while (indexOfContent.length != 0) {
+                    var item = indexOfContent[indexOfContent.length - 1];
+                    var position = item.position;
+                    var word = item.word;
+                    // cut out 100 characters
+                    var start = position - 20;
+                    var end = position + 80;
+                    if(start < 0){
+                      start = 0;
+                    }
+                    if (end < position + word.length) {
+                      end = position + word.length;
+                    }
+                    if(end > content.length){
+                      end = content.length;
+                    }
+                    slicesOfContent.push(mergeIntoSlice(content, start, end, indexOfContent));
+                  }
+
+                  // sort slices in content by search text's count and hits' count
+
+                  slicesOfContent.sort(function (sliceLeft, sliceRight) {
+                    if (sliceLeft.searchTextCount !== sliceRight.searchTextCount) {
+                      return sliceRight.searchTextCount - sliceLeft.searchTextCount;
+                    } else if (sliceLeft.hits.length !== sliceRight.hits.length) {
+                      return sliceRight.hits.length - sliceLeft.hits.length;
+                    } else {
+                      return sliceLeft.start - sliceRight.start;
+                    }
+                  });
+
+                  // select top N slices in content
+
+                  var upperBound = parseInt('1');
+                  if (upperBound >= 0) {
+                    slicesOfContent = slicesOfContent.slice(0, upperBound);
+                  }
+
+                  // highlight title and content
+
+                  function highlightKeyword(text, slice) {
+                    var result = '';
+                    var prevEnd = slice.start;
+                    slice.hits.forEach(function (hit) {
+                      result += text.substring(prevEnd, hit.position);
+                      var end = hit.position + hit.length;
+                      result += '<b class="search-keyword">' + text.substring(hit.position, end) + '</b>';
+                      prevEnd = end;
+                    });
+                    result += text.substring(prevEnd, slice.end);
+                    return result;
+                  }
+
+                  var resultItem = '';
+
+                  if (slicesOfTitle.length != 0) {
+                    resultItem += "<li><a href='" + articleUrl + "' class='search-result-title'>" + highlightKeyword(title, slicesOfTitle[0]) + "</a>";
+                  } else {
+                    resultItem += "<li><a href='" + articleUrl + "' class='search-result-title'>" + title + "</a>";
+                  }
+
+                  slicesOfContent.forEach(function (slice) {
+                    resultItem += "<a href='" + articleUrl + "'>" +
+                      "<p class=\"search-result\">" + highlightKeyword(content, slice) +
+                      "...</p>" + "</a>";
+                  });
+
+                  resultItem += "</li>";
+                  resultItems.push({
+                    item: resultItem,
+                    searchTextCount: searchTextCount,
+                    hitCount: hitCount,
+                    id: resultItems.length
+                  });
+                }
+              })
+            };
+            if (keywords.length === 1 && keywords[0] === "") {
+              resultContent.innerHTML = '<div id="no-result"><i class="fa fa-search fa-5x" /></div>'
+            } else if (resultItems.length === 0) {
+              resultContent.innerHTML = '<div id="no-result"><i class="fa fa-frown-o fa-5x" /></div>'
+            } else {
+              resultItems.sort(function (resultLeft, resultRight) {
+                if (resultLeft.searchTextCount !== resultRight.searchTextCount) {
+                  return resultRight.searchTextCount - resultLeft.searchTextCount;
+                } else if (resultLeft.hitCount !== resultRight.hitCount) {
+                  return resultRight.hitCount - resultLeft.hitCount;
+                } else {
+                  return resultRight.id - resultLeft.id;
+                }
+              });
+              var searchResultList = '<ul class=\"search-result-list\">';
+              resultItems.forEach(function (result) {
+                searchResultList += result.item;
+              })
+              searchResultList += "</ul>";
+              resultContent.innerHTML = searchResultList;
+            }
+          }
+
+          if ('auto' === 'auto') {
+            input.addEventListener('input', inputEventFunction);
+          } else {
+            $('.search-icon').click(inputEventFunction);
+            input.addEventListener('keypress', function (event) {
+              if (event.keyCode === 13) {
+                inputEventFunction();
+              }
+            });
+          }
+
+          // remove loading animation
+          $(".local-search-pop-overlay").remove();
+          $('body').css('overflow', '');
+
+          proceedsearch();
+        }
+      });
+    }
+
+    // handle and trigger popup window;
+    $('.popup-trigger').click(function(e) {
+      e.stopPropagation();
+      if (isfetched === false) {
+        searchFunc(path, 'local-search-input', 'local-search-result');
+      } else {
+        proceedsearch();
+      };
+    });
+
+    $('.popup-btn-close').click(onPopupClose);
+    $('.popup').click(function(e){
+      e.stopPropagation();
+    });
+    $(document).on('keyup', function (event) {
+      var shouldDismissSearchPopup = event.which === 27 &&
+        $('.search-popup').is(':visible');
+      if (shouldDismissSearchPopup) {
+        onPopupClose();
+      }
+    });
+  </script>
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+  
+
+  
+  
+
+  
+    
+      <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"]  ],
+        processEscapes: true,
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      TeX: {equationNumbers: { autoNumber: "AMS" }}
+    });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Queue(function() {
+      var all = MathJax.Hub.getAllJax(), i;
+        for (i=0; i < all.length; i += 1) {
+          all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+</script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+
+    
+  
+
+
+  
+  
+  
+  <!-- <script src="/lib/needsharebutton/needsharebutton.js"></script> -->
+  <script src="//cdn.jsdelivr.net/gh/theme-next/theme-next-needmoreshare2@1/needsharebutton.min.js"></script>
+
+  <script>
+    
+      pbOptions = {};
+      
+          pbOptions.iconStyle = "default";
+      
+          pbOptions.boxForm = "horizontal";
+      
+          pbOptions.position = "topCenter";
+      
+          pbOptions.networks = "Weibo,Wechat,Douban,QQZone,Twitter,Facebook";
+      
+      new needShareButton('#needsharebutton-postbottom', pbOptions);
+    
+    
+  </script>
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+</body>
+</html>
