@@ -123,7 +123,7 @@
 <meta property="og:description" content="引子这是该系列的第二篇文章，在本文中，将简要地阐述衍生品定价的离散模型，其中最简单的是两期模型，并以此为基础，引入风险中性世界和风险中性概率等概念，它们是金融工程中十分重要的一些概念。 离散模型离散模型(Discrete Model)是金融工程中一类重要的数学模型。有别于连续模型(Continuous Model)，在离散模型中，资产的价格在几个离散的数值之间取值，时间也不是连续变化的，我们只考虑">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2025-09-04T21:59:57.000Z">
-<meta property="article:modified_time" content="2025-10-12T12:29:12.810Z">
+<meta property="article:modified_time" content="2026-12-07T11:34:39.619Z">
 <meta property="article:author" content="OnceBeta">
 <meta property="article:tag" content="Finance">
 <meta property="article:tag" content="Financial Engineering">
@@ -464,7 +464,7 @@
                 
                   <span class="post-meta-item-text">本文字数：</span>
                 
-                <span title="本文字数">5.7k</span>
+                <span title="本文字数">8.1k</span>
               
 
               
@@ -478,7 +478,7 @@
                 
                   <span class="post-meta-item-text">阅读时长 &asymp;</span>
                 
-                <span title="阅读时长">5 分钟</span>
+                <span title="阅读时长">7 分钟</span>
               
             </div>
           
@@ -501,7 +501,7 @@
         <h1 id="引子"><a href="#引子" class="headerlink" title="引子"></a>引子</h1><p>这是该系列的第二篇文章，在本文中，将简要地阐述衍生品定价的离散模型，其中最简单的是两期模型，并以此为基础，引入风险中性世界和风险中性概率等概念，它们是金融工程中十分重要的一些概念。</p>
 <h1 id="离散模型"><a href="#离散模型" class="headerlink" title="离散模型"></a>离散模型</h1><p>离散模型(Discrete Model)是金融工程中一类重要的数学模型。有别于连续模型(Continuous Model)，在离散模型中，资产的价格在几个离散的数值之间取值，时间也不是连续变化的，我们只考虑资产的价格在相邻的两个时间节点的始末状态的变化，而不涉及中间的变化过程。<span id="more"></span></p>
 <h1 id="两期模型"><a href="#两期模型" class="headerlink" title="两期模型"></a>两期模型</h1><p>离散模型中最简单的是两期模型(Two-period Model)，即$T=0,1$，时间间隔为$\Delta t$。</p>
-<p>我们以<inline>$S_{k,t}$</inline>表示标的资产<inline>$S_k$</inline>在<inline>$t$</inline>时间的价格，并以<inline>$S_0$</inline>表示无风险资产，约定$ S<em>{0,0} = 1, S</em>{0,1} = e^{r\Delta t} $。</p>
+<p>我们以$S<em>{k,t}$表示标的资产$S_k$在$t$时间的价格，并以$S_0$表示无风险资产，约定$S</em>{0,0} = 1, S_{0,1} = e^{r\Delta t}$。</p>
 <p>在模型中，除了无风险资产，有且仅有一个标的资产$S_1$，它在相邻的两个时间节点之间只有两种状态，即以一定的比率上涨或下跌。</p>
 <p>因此，模型的样本空间为$\Omega = { U,D }$，分别代表标的资产的上涨或下跌两个可能事件。</p>
 <p>概率测度$\mathbb{P}$满足$P(U) = p, P(D) = 1-p, 0 \leq p \leq 1$。即标的资产有$p$概率在$t=1$时间上涨到$S_1 (U)$，有$1-p$概率下跌到$S_1 (D)$；而无风险资产无论在何种情况下都是$e^{r\Delta t}$。</p>
@@ -534,14 +534,14 @@
 & \pi_0 S_{0,1} + \pi_1 S_{1,1} (D) = H(D)
 \end{align*} \right.</script><p>只要$S<em>{1,1} (U) \neq S</em>{1,1} (D)$，上述方程组中的两个方程就不可能线性相关，在这种情况下，我们可以得出该方程组的解：</p>
 <script type="math/tex; mode=display">\left \{ \begin{align*}
-& \pi_0^* = \frac{H(D)S_{1,1} (U) – H(U)S_{1,1} (D)}{S_{0,1} (S_{1,1} (U) – S_{1,1} (D))} \\
-& \pi_1^* = \frac{H(U) – H(D)}{S_{1,1} (U) – S_{1,1} (D)}
+& \pi_0^* = \frac{H(D)S_{1,1} (U) - H(U)S_{1,1} (D)}{S_{0,1} (S_{1,1} (U) - S_{1,1} (D))} \\
+& \pi_1^* = \frac{H(U) - H(D)}{S_{1,1} (U) - S_{1,1} (D)}
 \end{align*} \right.</script><p>观察上述结果，我们可以发现一个重要的事实，即该衍生品的定价与概率测度$\mathbb{P}$无关，这个结果乍一看令人感觉很是不可思议，考虑两种比较极端的情况，难道上涨概率为$p=99%$的标的资产，与上涨概率为$p’=1%$的标的资产，它们的衍生品价格是相同的吗？</p>
 <p>要回答这个问题，要回到无套利定价的核心上来。无套利定价所强调的原则是无套利，而不关心市场是否均衡。也就是说，如果衍生品的价格不等于无套利定价的结果，市场上就会出现套利机会。而市场均衡只是无套利的充分条件，并非必要条件，我们在进行无套利定价时并不关心标的资产的价格是如何产生的。</p>
 <h1 id="风险中性概率测度"><a href="#风险中性概率测度" class="headerlink" title="风险中性概率测度"></a>风险中性概率测度</h1><p>由上节结果可知，衍生品定价与概率测度$\mathbb{P}$无关，即无论现实世界中标的资产涨跌概率是多少，都不会影响衍生品的价格。那么，我们便可以构造一个定价测度$\mathbb{Q}\sim\mathbb{P}$使得标的资产的期望收益率严格等于无风险收益率，这样的一个「公平」的概率测度，便是风险中性概率测度(Risk-neutral Probability Measure)。</p>
 <p>沿用上节中对于两期模型的一系列假设，风险中性概率测度下的上涨概率$q$，满足如下条件：</p>
 <script type="math/tex; mode=display">qS_{1,1} (U) + (1-q)S_{1,1} (D) = e^{r\Delta t} S_{1,0}</script><p>或者：</p>
-<script type="math/tex; mode=display">q = \frac{e^{r\Delta t} S_{1,0} – S_{1,1} (D)}{S_{1,1} (U) – S_{1,1} (D)}</script><p>这就是风险中性世界的上涨概率。</p>
+<script type="math/tex; mode=display">q = \frac{e^{r\Delta t} S_{1,0} - S_{1,1} (D)}{S_{1,1} (U) - S_{1,1} (D)}</script><p>这就是风险中性世界的上涨概率。</p>
 <p>在真实世界的概率测度$\mathbb{P}$中，标的资产在$t=0$时刻的期望收益率为：</p>
 <script type="math/tex; mode=display">\mathbb{E}^{\mathbb{P}} [\hat{S}_{1,1}] = p\hat{S}_{1,1} (U) + (1-p)\hat{S}_{1,1} (D)</script><p>而如果我们变化到风险中性概率测度$\mathbb{Q}$，标的资产的期望收益率将等于无风险收益率，这表明投资风险资产并不会取得任何高于或低于投资无风险资产的超额收益，这就是「风险中性」的定义。</p>
 <p>同样地，在风险中性测度下，我们用</p>
@@ -551,9 +551,19 @@
 & \mathbb{P} (A)=0\Rightarrow \mathbb{Q} (A)=0 \\
 & \mathbb{P} (A)=1\Rightarrow \mathbb{Q} (A)=1
 \end{align*} \right.</script><p>记作$\mathbb{Q}\ll\mathbb{P}$。</p>
-<p>而如果$\mathbb{Q}\ll\mathbb{P}$和$\mathbb{P}\ll\mathbb{Q}$同时成立，则称<inline>$\mathbb{Q}$</inline>和<inline>$\mathbb{P}$</inline>是等价的(Equivalent)，记作<inline>$\mathbb{Q}\sim\mathbb{P}$</inline>。</p>
-<p>对于概率测度$\mathbb{P}$，我们说一个自适应过程<inline>${M<em>t}</em>{t=0}^{T}$</inline>是一个$\mathbb{P}$鞅，如果它满足：</p>
+<p>而如果$\mathbb{Q}\ll\mathbb{P}$和$\mathbb{P}\ll\mathbb{Q}$同时成立，则称$\mathbb{Q}$和$\mathbb{P}$是等价的(Equivalent)，记作$\mathbb{Q}\sim\mathbb{P}$。</p>
+<p>对于概率测度$\mathbb{P}$，我们说一个自适应过程${M<em>t}</em>{t=0}^{T}$是一个$\mathbb{P}$鞅，如果它满足：</p>
 <script type="math/tex; mode=display">\forall t=0, 1, 2, \cdots, T : \mathbb{E}_t^{\mathbb{P}} [M_{t+1}] = \mathbb{E}^{\mathbb{P}} [M_{t+1} | \mathcal{F}_t] = M_t</script><p>回到衍生品定价的两期模型，我们所求的风险中性概率测度$\mathbb{Q}$和上涨概率$q$，实际上是把标的资产变成了一个鞅，或者说在风险中性概率测度$\mathbb{Q}$下，标的资产的价格具有鞅的性质，这便是所谓的等价鞅测度(Equivalent Martingale Probability Measure)。</p>
+<p>下面，我们便置身于这个等价鞅测度之下，重新审视两期模型的定价问题。在真实的概率测度$\mathbb{P}$下，标的资产在$t=0$时刻的期望价格为$\mathbb{E}^{\mathbb{P}}[S<em>{1,1}] = pS</em>{1,1}(U) + (1-p)S_{1,1}(D)$，它一般并不等于按无风险利率折算后的现价。然而，一旦我们切换到风险中性概率测度$\mathbb{Q}$，由上一节所确定的上涨概率$q$的定义式</p>
+<script type="math/tex; mode=display">qS_{1,1}(U) + (1-q)S_{1,1}(D) = e^{r\Delta t} S_{1,0}</script><p>立刻可知，在测度$\mathbb{Q}$下标的资产的期望价格恰好等于$e^{r\Delta t} S_{1,0}$，换言之，标的资产自身的期望收益率被「拉平」到了无风险收益率。这正是「风险中性」一词的直观含义：换到一个等价测度之后，风险资产不再提供任何超额收益，参与者对风险完全无动于衷。</p>
+<p>值得注意的是，在真实世界概率测度$\mathbb{P}$下，标的资产并非鞅；而在$\mathbb{Q}$下它才成为一个鞅。至于无风险资产，则无论在哪一个测度下都恒为$S_{0,1} = e^{r\Delta t}$，是确定性的，自然也是鞅。因此，所谓等价鞅测度，就是把标的资产和无风险资产这两条价格路径同时「鞅化」的那个与$\mathbb{P}$等价的测度$\mathbb{Q}$。又因为定义$q$的方程是线性的，$q$由模型参数唯一确定，所以这个等价鞅测度是唯一的。</p>
+<p>接下来是本节的结论所在：在等价鞅测度$\mathbb{Q}$下，衍生品的价格同样可以由期望给出，即</p>
+<script type="math/tex; mode=display">P_0(H) = \mathbb{E}^{\mathbb{Q}}[\hat{H}] = q\hat{H}(U) + (1-q)\hat{H}(D) = q\frac{H(U)}{S_{0,1}} + (1-q)\frac{H(D)}{S_{0,1}}</script><p>这与我们在「无套利定价」一节中通过复制投资组合求得的衍生品价格完全相同。这一结论并非偶然，我们不妨从复制投资组合的解出发，验算一番。前文已经解得</p>
+<script type="math/tex; mode=display">\pi_0^* = \frac{H(D)S_{1,1}(U) - H(U)S_{1,1}(D)}{S_{0,1}(S_{1,1}(U) - S_{1,1}(D))}, \quad \pi_1^* = \frac{H(U) - H(D)}{S_{1,1}(U) - S_{1,1}(D)}</script><p>由一价定律，衍生品在$t=0$时刻的价格即为该复制组合的价值$X<em>0^{\pi} = S</em>{0,0}\pi<em>0^* + S</em>{1,0}\pi<em>1^*$。由于约定$S</em>{0,0}=1$，代入$\pi_0^<em>$与$\pi_1^</em>$，我们有</p>
+<script type="math/tex; mode=display">P_0(H) = \pi_0^* + S_{1,0}\pi_1^* = \frac{H(D)S_{1,1}(U) - H(U)S_{1,1}(D)}{S_{0,1}(S_{1,1}(U) - S_{1,1}(D))} + S_{1,0}\frac{H(U) - H(D)}{S_{1,1}(U) - S_{1,1}(D)}</script><p>通分并整理分子中关于$H(U)$与$H(D)$的系数，经过一番代数运算，可以化为</p>
+<script type="math/tex; mode=display">P_0(H) = H(U)\frac{S_{0,1}S_{1,0} - S_{1,1}(D)}{S_{0,1}(S_{1,1}(U) - S_{1,1}(D))} + H(D)\frac{S_{1,1}(U) - S_{0,1}S_{1,0}}{S_{0,1}(S_{1,1}(U) - S_{1,1}(D))}</script><p>对照上一节风险中性上涨概率$q$的定义式</p>
+<script type="math/tex; mode=display">q = \frac{e^{r\Delta t}S_{1,0} - S_{1,1}(D)}{S_{1,1}(U) - S_{1,1}(D)} = \frac{S_{0,1}S_{1,0} - S_{1,1}(D)}{S_{1,1}(U) - S_{1,1}(D)}</script><p>其中用到了$S<em>{0,1} = e^{r\Delta t}$，我们立刻发现，$H(U)$前的系数恰为$q/S</em>{0,1}$，$H(D)$前的系数恰为$(1-q)/S_{0,1}$。于是</p>
+<script type="math/tex; mode=display">P_0(H) = q\frac{H(U)}{S_{0,1}} + (1-q)\frac{H(D)}{S_{0,1}} = \mathbb{E}^{\mathbb{Q}}[\hat{H}]</script><p>至此，我们以两条完全不同的路径——复制投资组合与等价鞅测度——殊途同归地得到了同一个定价公式。简单地说，无套利定价关心的是「是否存在一个组合能复制出衍生品的支付」，而等价鞅测度定价关心的是「是否存在一个概率测度能让所有资产同时变公平」；在两期模型的线性结构下，这两个问题的答案是同构的。前者给出的是一组具体的持仓，后者给出的则是一个「公平」的概率，二者互为表里，这正是现代衍生品定价理论中最深刻也最优雅的一处洞察。</p>
 
       
     </div>
@@ -723,7 +733,7 @@
                 
                   <a href="/archives/%20%7C%7C%20archive">
                 
-                    <span class="site-state-item-count">84</span>
+                    <span class="site-state-item-count">90</span>
                     <span class="site-state-item-name">日志</span>
                   </a>
                 </div>
@@ -992,7 +1002,7 @@
       <i class="fa fa-area-chart"></i>
     </span>
     
-    <span title="站点总字数">237k</span>
+    <span title="站点总字数">271k</span>
   
 
   
@@ -1001,7 +1011,7 @@
       <i class="fa fa-coffee"></i>
     </span>
     
-    <span title="站点阅读时长">3:35</span>
+    <span title="站点阅读时长">4:07</span>
   
 </div>
 

@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+<html class="theme-next gemini use-motion" lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2"/>
+<meta name="theme-color" content="#222">
+
+
+
+  
+  
+  <!-- <link rel="stylesheet" href="/lib/needsharebutton/needsharebutton.css"> -->
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/gh/theme-next/theme-next-needmoreshare2@1/needsharebutton.min.css">
+
+
+
+
+
+
+
+
+
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="/lib/font-awesome/css/font-awesome.min.css?v=4.6.2" rel="stylesheet" type="text/css" />
+
+<link href="/css/main.css?v=6.5.0" rel="stylesheet" type="text/css" />
+
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png?v=6.5.0">
+
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icon/icon-32x32.png?v=6.5.0">
+
+
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/icon/icon-16x16.png?v=6.5.0">
+
+
+  <link rel="mask-icon" href="/images/logo.svg?v=6.5.0" color="#222">
+
+
+
+
+
+
+
+
+
+<script type="text/javascript" id="hexo.configurations">
+  var NexT = window.NexT || {};
+  var CONFIG = {
+    root: '',
+    scheme: 'Gemini',
+    version: '6.5.0',
+    sidebar: {"position":"left","display":"post","offset":12,"b2t":false,"scrollpercent":false,"onmobile":false},
+    fancybox: false,
+    fastclick: false,
+    lazyload: false,
+    tabs: true,
+    motion: {"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},
+    algolia: {
+      applicationID: '',
+      apiKey: '',
+      indexName: '',
+      hits: {"per_page":10},
+      labels: {"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}
+    }
+  };
+</script>
+
+
+  
+
+
+
+<meta name="baidu-site-verification" content="codeva-aFHa6yIe9q" />
+
+
+  <meta name="description" content="引子在上一篇文章里，我们把时间轴从两期延展到了多期，并引出了资产定价第一基本定理：市场无套利，当且仅当存在等价鞅测度。这条定理漂亮地把「无套利」这个经济学判据翻译成了「鞅测度存在」这个数学判据，却也留下了一个悬而未决的问题——它只告诉我们定价这件事「可以做」，却没有告诉我们「做出来的答案是否唯一」。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="金融工程（四）：多状态模型与市场完备">
+<meta property="og:url" content="http://once4623.site/2025/10/07/2025-10-07--Financial-Engineering-4/index.html">
+<meta property="og:site_name" content="醉仙阁">
+<meta property="og:description" content="引子在上一篇文章里，我们把时间轴从两期延展到了多期，并引出了资产定价第一基本定理：市场无套利，当且仅当存在等价鞅测度。这条定理漂亮地把「无套利」这个经济学判据翻译成了「鞅测度存在」这个数学判据，却也留下了一个悬而未决的问题——它只告诉我们定价这件事「可以做」，却没有告诉我们「做出来的答案是否唯一」。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://once4623.site/images/2025-10-07--Financial-Engineering-4/1.png">
+<meta property="og:image" content="http://once4623.site/images/2025-10-07--Financial-Engineering-4/3.png">
+<meta property="og:image" content="http://once4623.site/images/2025-10-07--Financial-Engineering-4/2.png">
+<meta property="article:published_time" content="2025-10-07T11:35:20.000Z">
+<meta property="article:modified_time" content="2026-12-07T11:50:03.313Z">
+<meta property="article:author" content="OnceBeta">
+<meta property="article:tag" content="Finance">
+<meta property="article:tag" content="Financial Engineering">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://once4623.site/images/2025-10-07--Financial-Engineering-4/1.png">
+
+
+
+  <link rel="alternate" href="/atom.xml" title="醉仙阁" type="application/atom+xml" />
+
+
+
+
+  <link rel="canonical" href="http://once4623.site/2025/10/07/2025-10-07--Financial-Engineering-4/"/>
+
+
+
+<script type="text/javascript" id="page.configurations">
+  CONFIG.page = {
+    sidebar: "",
+  };
+</script>
+
+  <title>金融工程（四）：多状态模型与市场完备 | 醉仙阁</title>
+  
+
+
+
+
+
+
+
+
+
+
+
+  <noscript>
+  <style type="text/css">
+    .use-motion .motion-element,
+    .use-motion .brand,
+    .use-motion .menu-item,
+    .sidebar-inner,
+    .use-motion .post-block,
+    .use-motion .pagination,
+    .use-motion .comments,
+    .use-motion .post-header,
+    .use-motion .post-body,
+    .use-motion .collection-title { opacity: initial; }
+
+    .use-motion .logo,
+    .use-motion .site-title,
+    .use-motion .site-subtitle {
+      opacity: initial;
+      top: initial;
+    }
+
+    .use-motion {
+      .logo-line-before i { left: initial; }
+      .logo-line-after i { right: initial; }
+    }
+  </style>
+</noscript>
+
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 6.3.0"></head>
+
+<body itemscope itemtype="http://schema.org/WebPage" lang="zh-CN">
+
+  
+  
+    
+  
+
+  <div class="container sidebar-position-left page-post-detail">
+    <div class="headband"></div>
+
+    <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-wrapper">
+  <div class="site-meta ">
+    
+
+    <div class="custom-logo-site-title">
+      <a href="/" class="brand" rel="start">
+        <span class="logo-line-before"><i></i></span>
+        <span class="site-title">醉仙阁</span>
+        <span class="logo-line-after"><i></i></span>
+      </a>
+    </div>
+    
+      
+        <p class="site-subtitle">孤亭一座，美酒一盏；故人一梦，笙歌一曲。</p>
+      
+    
+  </div>
+
+  <div class="site-nav-toggle">
+    <button aria-label="切换导航栏">
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+    </button>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  
+    <ul id="menu" class="menu">
+      
+        
+        
+        
+          
+          <li class="menu-item menu-item-home">
+    <a href="/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-home"></i> <br />首页</a>
+  </li>
+        
+        
+        
+          
+          <li class="menu-item menu-item-about">
+    <a href="/about/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-user"></i> <br />关于</a>
+  </li>
+        
+        
+        
+          
+          <li class="menu-item menu-item-tags">
+    <a href="/tags/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-tags"></i> <br />标签</a>
+  </li>
+        
+        
+        
+          
+          <li class="menu-item menu-item-categories">
+    <a href="/categories/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-th"></i> <br />分类</a>
+  </li>
+        
+        
+        
+          
+          <li class="menu-item menu-item-archives">
+    <a href="/archives/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-archive"></i> <br />归档</a>
+  </li>
+        
+        
+        
+          
+          <li class="menu-item menu-item-notes">
+    <a href="/notes/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-edit"></i> <br />札记</a>
+  </li>
+
+      
+      
+        <li class="menu-item menu-item-search">
+          
+            <a href="javascript:;" class="popup-trigger">
+          
+            
+              <i class="menu-item-icon fa fa-search fa-fw"></i> <br />搜索</a>
+        </li>
+      
+    </ul>
+  
+
+  
+
+  
+    <div class="site-search">
+      
+  <div class="popup search-popup local-search-popup">
+  <div class="local-search-header clearfix">
+    <span class="search-icon">
+      <i class="fa fa-search"></i>
+    </span>
+    <span class="popup-btn-close">
+      <i class="fa fa-times-circle"></i>
+    </span>
+    <div class="local-search-input-wrapper">
+      <input autocomplete="off"
+             placeholder="搜索..." spellcheck="false"
+             type="text" id="local-search-input">
+    </div>
+  </div>
+  <div id="local-search-result"></div>
+</div>
+
+
+
+    </div>
+  
+</nav>
+
+
+
+  
+
+<script src="//cdn.bootcss.com/jquery/3.2.1/jquery.min.js"></script>
+
+<script language="javascript" src="/plugin/clicking.js"></script>
+
+</div>
+    </header>
+
+    
+
+
+    <main id="main" class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+            
+
+          
+          <div id="content" class="content">
+            
+
+  <div id="posts" class="posts-expand">
+    
+
+  
+
+  
+  
+  
+
+  
+
+  <article class="post post-type-normal" itemscope itemtype="http://schema.org/Article">
+  
+  
+  
+  <div class="post-block">
+    <link itemprop="mainEntityOfPage" href="http://once4623.site/2025/10/07/2025-10-07--Financial-Engineering-4/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="name" content="OnceBeta">
+      <meta itemprop="description" content="">
+      <meta itemprop="image" content="/images/avatar.gif">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="醉仙阁">
+    </span>
+
+    
+      <header class="post-header">
+
+        
+        
+          <h1 class="post-title" itemprop="name headline">金融工程（四）：多状态模型与市场完备
+              
+            
+          </h1>
+        
+
+        <div class="post-meta">
+          <span class="post-time">
+
+            
+            
+            
+
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">发表于</span>
+              
+
+              
+                
+              
+
+              <time title="创建时间：2025-10-07 19:35:20" itemprop="dateCreated datePublished" datetime="2025-10-07T19:35:20+08:00">2025-10-07</time>
+            
+
+            
+          </span>
+
+          
+            <span class="post-category" >
+            
+              <span class="post-meta-divider">|</span>
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-folder-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">分类于</span>
+              
+              
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing"><a href="/categories/Finance/" itemprop="url" rel="index"><span itemprop="name">Finance</span></a></span>
+
+                
+                
+              
+            </span>
+          
+
+          
+            
+              <span class="post-comments-count">
+                <span class="post-meta-divider">|</span>
+                <span class="post-meta-item-icon">
+                  <i class="fa fa-comment-o"></i>
+                </span>
+                <a href="/2025/10/07/2025-10-07--Financial-Engineering-4/#comments" itemprop="discussionUrl">
+                  <span class="post-meta-item-text">评论数：</span> <span class="post-comments-count valine-comment-count" data-xid="/2025/10/07/2025-10-07--Financial-Engineering-4/" itemprop="commentCount"></span>
+                </a>
+              </span>
+            
+          
+
+          
+          
+
+          
+
+          
+            <div class="post-symbolscount">
+              
+
+              
+                <span class="post-meta-item-icon">
+                  <i class="fa fa-file-word-o"></i>
+                </span>
+                
+                  <span class="post-meta-item-text">本文字数：</span>
+                
+                <span title="本文字数">10k</span>
+              
+
+              
+                <span class="post-meta-divider">|</span>
+              
+
+              
+                <span class="post-meta-item-icon">
+                  <i class="fa fa-clock-o"></i>
+                </span>
+                
+                  <span class="post-meta-item-text">阅读时长 &asymp;</span>
+                
+                <span title="阅读时长">9 分钟</span>
+              
+            </div>
+          
+
+          
+
+        </div>
+      </header>
+    
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+      
+
+      
+        <h1 id="引子"><a href="#引子" class="headerlink" title="引子"></a>引子</h1><p>在上一篇文章里，我们把时间轴从两期延展到了多期，并引出了资产定价第一基本定理：市场无套利，当且仅当存在等价鞅测度。这条定理漂亮地把「无套利」这个经济学判据翻译成了「鞅测度存在」这个数学判据，却也留下了一个悬而未决的问题——它只告诉我们定价这件事「可以做」，却没有告诉我们「做出来的答案是否唯一」。<span id="more"></span></p>
+<p>答案并不总是唯一的。回顾第二篇里那个只有两种状态的两期模型，我们用复制投资组合求得的衍生品价格，与用风险中性概率求得的期望值完全相同，且两者都唯一。可是一旦状态数量变多，资产不足以覆盖所有可能的情形时，定价就会像一只断了线的风筝，失去唯一的落点。本篇的前半部分，我们就来正视这个问题：当状态多于资产时，市场究竟发生了什么。后半部分，则给出它的答案——市场完备(Market Completeness)与资产定价第二基本定理(Second Fundamental Theorem of Asset Pricing)。</p>
+<h1 id="多状态模型"><a href="#多状态模型" class="headerlink" title="多状态模型"></a>多状态模型</h1><p>第二篇的两期模型里，标的资产在$t=1$时刻只有上涨$U$和下跌$D$两种状态，样本空间$\Omega={U,D}$。现在我们把这一限制松开，允许$t=1$时刻出现任意多种状态，样本空间拓展为</p>
+<script type="math/tex; mode=display">\Omega = \{ \omega_1, \omega_2, \cdots, \omega_N \}</script><p>每个状态下风险资产的价格记为$S<em>{1,1}(\omega_i)$。记这些价格中的最小值和最大值分别为$S</em><em>$与$S^</em>$，即</p>
+<script type="math/tex; mode=display">S_* \leq S_{1,1}(\omega_i) \leq S^*</script><p>这样一个「状态多、资产少」的市场，会立刻暴露出一个我们在两状态模型里从未遇到过的问题。让我们先用复制投资组合的办法试试看：为了给衍生品定价，我们需要找到一个投资组合$\pi=(\pi_0,\pi_1)$，使它在每一个状态下的支付都恰好等于衍生品的支付$H(\omega_i)$。这要求$\pi_0,\pi_1$同时满足</p>
+<script type="math/tex; mode=display">\begin{cases}
+\pi_0 S_{0,1} + \pi_1 S_{1,1}(\omega_1) = H(\omega_1) \\
+\pi_0 S_{0,1} + \pi_1 S_{1,1}(\omega_2) = H(\omega_2) \\
+\cdots \\
+\pi_0 S_{0,1} + \pi_1 S_{1,1}(\omega_N) = H(\omega_N)
+\end{cases}</script><p>这是一个由$N$个方程、却只有$2$个未知数$\pi_0,\pi_1$构成的方程组。当$N&gt;2$时，方程个数多于未知数个数，除非这些方程之间存在某种巧合般的线性依赖，否则方程组无解。从直觉上看，原因再清楚不过：我们的状态太多了，而手里的资产太少了，仅凭一份无风险资产和一份风险资产，根本拟合不出那么多相互独立的状态。</p>
+<p>复制投资组合的路走不通，那等价鞅测度呢？回顾两状态模型里，风险中性上涨概率$q$由下式唯一确定</p>
+<script type="math/tex; mode=display">q S_{1,1}(U) + (1-q) S_{1,1}(D) = e^{r\Delta t} S_{1,0}</script><p>这其实等价于求解</p>
+<script type="math/tex; mode=display">\begin{cases}
+q_1 + q_2 = 1 \\
+q_1 S_{1,1}(U) + q_2 S_{1,1}(D) = e^{r\Delta t} S_{1,0}
+\end{cases}</script><p>其中第一个方程源于概率测度必须满足的归一化条件$\mathbb{Q}(\Omega)=1$。推广到多状态，寻找等价鞅测度便等价于求解</p>
+<script type="math/tex; mode=display">\begin{cases}
+q_1 + q_2 + \cdots + q_N = 1 \\
+q_1 S_{1,1}(\omega_1) + q_2 S_{1,1}(\omega_2) + \cdots + q_N S_{1,1}(\omega_N) = e^{r\Delta t} S_{1,0}
+\end{cases}</script><p>这里依然只有两个方程，却有$N$个未知数$q_1,\cdots,q_N$，因此一般存在无穷多组解，自由度为$N-2$——也就是说，只要先任意固定其中$N-2$个未知数，剩下的两个就能随之确定。于是市场上存在无穷多个等价鞅测度，而对每一个不同的等价鞅测度，衍生品折现支付的期望值一般也各不相同，衍生品价格自然无法唯一确定。</p>
+<h1 id="无套利判据"><a href="#无套利判据" class="headerlink" title="无套利判据"></a>无套利判据</h1><p>多状态情形下，无套利的判据又该如何刻画？回顾两状态模型的结论：无套利等价于$S<em>{1,1}(D)&lt;e^{r\Delta t}S</em>{1,0}&lt;S_{1,1}(U)$，也等价于风险中性概率落在开区间$q\in(0,1)$。推广到多状态，我们得到如下三个等价的说法：</p>
+<ol>
+<li>模型无套利；</li>
+<li>价格满足严格不等式$S<em>* &lt; e^{r\Delta t} S</em>{1,0} &lt; S^*$；</li>
+<li>等价鞅测度集合$\mathcal{M}^e$非空。</li>
+</ol>
+<p>第二点的含义不难理解：如果所有可能出现的状态里，最低的价格都仍然高于无风险收益，或者最高的价格都仍然低于无风险收益，那么买入或卖空风险资产并相应配置无风险资产，就能无风险地套利。第三点则是第一基本定理在这个特殊情形下的具体化。我们不妨验证一下第二点与第三点的等价性：在归一化条件$\sum<em>i q_i=1$的约束下，加权平均$\sum_i q_i S</em>{1,1}(\omega<em>i)$所能取到的最大值是$S^*$（令对应分量为$1$）、最小值是$S</em><em>$，因此要使这一加权平均恰等于中间值$e^{r\Delta t}S<em>{1,0}$，当且仅当$e^{r\Delta t}S</em>{1,0}$严格落在$S_</em>$与$S^*$之间——而这正是第二点。两条路径再次殊途同归。</p>
+<h1 id="一个例子"><a href="#一个例子" class="headerlink" title="一个例子"></a>一个例子</h1><p>为了把上述抽象结论落到实处，我们考虑一个具体的三状态模型。设无风险资产折现价格恒为$1$，$t=0$时刻风险资产价格为$S_{1,0}=4$，而$t=1$时刻三种状态下的价格分别为</p>
+<script type="math/tex; mode=display">S_{1,1}(\omega_1)=\frac{60}{9}, \quad S_{1,1}(\omega_2)=\frac{40}{9}, \quad S_{1,1}(\omega_3)=\frac{30}{9}</script><p>并设无风险收益率满足$e^{r\Delta t}=10/9$。那么寻找等价鞅测度，即求解</p>
+<script type="math/tex; mode=display">\begin{cases}
+q_1 + q_2 + q_3 = 1 \\
+\dfrac{60}{9}q_1 + \dfrac{40}{9}q_2 + \dfrac{30}{9}q_3 = 4 \times \dfrac{10}{9}
+\end{cases}</script><p>由第一个方程解出$q_1=1-q_2-q_3$代入第二个方程，化简可得$q_2=1-\dfrac{3}{2}q_3$以及$q_1=\dfrac{1}{2}q_3$。要让$q_1,q_2,q_3$都成为合法的概率，还需它们都严格落在$(0,1)$内，即</p>
+<script type="math/tex; mode=display">q_3 \in \left( 0, \frac{2}{3} \right)</script><p>于是每一个满足$q_3\in(0,2/3)$的选择都给出一个等价鞅测度。例如取$q_3=1/2$，得到$q_1=q_2=1/4$；取$q_3=1/3$，则得到$q_1=1/6, q_2=1/2$。等价鞅测度集合非空，故此模型无套利。</p>
+<p>现在考虑一个在三种状态下分别支付$(10/9, 5/9, 0)$的衍生品，分别用上述两个等价鞅测度给它定价。用第一个测度$(1/4,1/4,1/2)$，价格为</p>
+<script type="math/tex; mode=display">P_0(H)=\frac{1}{4}\cdot\frac{10/9}{10/9}+\frac{1}{4}\cdot\frac{5/9}{10/9}+\frac{1}{2}\cdot\frac{0}{10/9}=\frac{3}{4}</script><p>用第二个测度$(1/6,1/2,1/3)$，价格却变成</p>
+<script type="math/tex; mode=display">P_0(H)=\frac{1}{6}\cdot\frac{10/9}{10/9}+\frac{1}{2}\cdot\frac{5/9}{10/9}+\frac{1}{3}\cdot\frac{0}{10/9}=\frac{5}{12}</script><p>同一个衍生品，在无套利的前提下竟出现了两个不同的「合理价格」。这个例子一针见血地说明：<strong>无套利本身不足以唯一确定价格</strong>。要恢复定价的唯一性，我们必须给市场补上一条新的要求——完备性。</p>
+<p><img src="/images/2025-10-07--Financial-Engineering-4/1.png" alt="多状态模型"></p>
+<h1 id="市场完备"><a href="#市场完备" class="headerlink" title="市场完备"></a>市场完备</h1><p>要谈论完备性，我们得先厘清「什么叫做能用资产复制出一个衍生品」。于是引出可实现(Attainable)的概念：</p>
+<blockquote>
+<p>若存在一个自融资策略$\pi$，其终期价值在任何状态下都恰好等于现金流$H$，则称具有支付$H$的衍生品是可实现的。</p>
+</blockquote>
+<p>这里的「衍生品」应当作最宽泛的理解，它不局限于远期、期货、期权这些标准合约，任何一份可以在到期日产生确定现金流的金融权利都算。按照这一定义，无风险资产本身天然就是可实现的——只需把全部资金投入无风险资产并持有至到期即可；同样，市场内交易的每一种风险资产，也因「持有它本身」而天然可实现。真正有难度的，是那些必须用若干资产的组合去「拼」出来的现金流。</p>
+<p>有了可实现的概念，市场完备的定义便水到渠成：</p>
+<blockquote>
+<p>若市场无套利，且所有衍生品都是可实现的，则称市场是完备的。</p>
+</blockquote>
+<p>直观地说，完备性要求市场「严丝合缝」：无论你想构造怎样的到期现金流，都能用现有的资产组合一分不差地复制出来，不存在「拼不出来」的情形。换一个更抽象的视角，完备性意味着所有资产的价格向量张成了整个状态空间——只要资产能够「张成」全部可能的状态，市场就是完备的。这一几何解释，正是后文证明第二基本定理时的关键。</p>
+<h1 id="第二基本定理"><a href="#第二基本定理" class="headerlink" title="第二基本定理"></a>第二基本定理</h1><p>现在我们终于可以给出本系列的另一块基石了。资产定价第二基本定理(Second Fundamental Theorem of Asset Pricing)陈述如下：</p>
+<blockquote>
+<p><strong>资产定价第二基本定理</strong>：在无套利的前提下，市场是完备的，当且仅当等价鞅测度唯一，即集合$\mathcal{M}^e$恰含一个元素。</p>
+</blockquote>
+<p><img src="/images/2025-10-07--Financial-Engineering-4/3.png" alt="第二基本定理"></p>
+<p>结合第一基本定理，两条定理合在一起，勾勒出衍生品定价理论的完整骨架：第一定理保证了「存在等价鞅测度」等价于「无套利」，第二定理则进一步保证了「等价鞅测度唯一」等价于「市场完备」。前者回答「能否定价」，后者回答「价格是否唯一」。当无套利且完备同时成立时，等价鞅测度存在且唯一，衍生品便获得了唯一、确定的价格。</p>
+<p>在进入证明之前，我们先通过一个更复杂的三资产模型，把「三种状态下的定价」这一核心场景演练一遍，也让第二基本定理的表述落到具体的数字上。</p>
+<h1 id="三资产模型"><a href="#三资产模型" class="headerlink" title="三资产模型"></a>三资产模型</h1><p>考虑一个两期、三资产的市场：资产$0$是无风险资产，资产$1,2$是风险资产。各时刻的价格向量如下。$t=0$时刻</p>
+<script type="math/tex; mode=display">S_0 = (1, 3, 5)</script><p>$t=1$时刻，若上升，则</p>
+<script type="math/tex; mode=display">S_1 = (2, 8, 8)</script><p>其下$t=2$时刻三种状态分别对应</p>
+<script type="math/tex; mode=display">S_2 = (4, 16, 16), \quad (4, 24, 16), \quad (4, 8, 16)</script><p>若$t=1$时刻下降，则</p>
+<script type="math/tex; mode=display">S_1 = (2, 4, 12)</script><p>其下$t=2$时刻两种状态分别为</p>
+<script type="math/tex; mode=display">S_2 = (2, 6, 18), \quad (2, 2, 6)</script><p>我们希望对一个在$t=2$到期、以风险资产$1$为标的、执行价格为$12$的看涨期权定价。</p>
+<p>先判断无套利。在$t=0$节点与$t=1$下降节点，都只有两种分支状态，容易算出风险中性上涨概率均为$\mathbb{Q}[U]=1/2$。关键在于$t=1$的上升节点，它下方有三种状态，设三种状态的概率为$q_1,q_2,q_3$，须满足</p>
+<script type="math/tex; mode=display">\begin{cases}
+q_1 + q_2 + q_3 = 1 \\
+4q_1 + 6q_2 + 2q_3 = 4 \\
+6q_1 + 4q_2 + 2q_3 = 4
+\end{cases}</script><p>前一个方程是归一化条件，后两个方程要求两种风险资产的折现价格在$\mathbb{Q}$下都是鞅。解这个方程组可得唯一解</p>
+<script type="math/tex; mode=display">\mathbb{Q}[U|U]=\frac{1}{3}, \quad \mathbb{Q}[M|U]=\frac{1}{3}, \quad \mathbb{Q}[D|U]=\frac{1}{3}</script><p>等价鞅测度在每个节点都唯一，故市场无套利且完备。</p>
+<p><img src="/images/2025-10-07--Financial-Engineering-4/2.png" alt="三资产定价树"></p>
+<p>现在给看涨期权定价。它的终期现金流为$H=(S_{2}^{(1)}-12)^{+}$，即当风险资产$1$的$t=2$价格超过$12$时支付差额，否则支付$0$。在$t=1$上升节点的三种状态下，风险资产$1$的价格依次为$16,24,8$，故现金流为$(4,12,0)$。</p>
+<p>先走复制投资组合的路线。在上升节点，我们构造组合$\pi=(\pi_1,\pi_2,\pi_3)^\top$（其中$\pi_1$为无风险资产、$\pi_2,\pi_3$为两种风险资产的持仓），使其满足</p>
+<script type="math/tex; mode=display">\begin{cases}
+4\pi_1 + 16\pi_2 + 24\pi_3 = 4 \\
+4\pi_1 + 24\pi_2 + 16\pi_3 = 12 \\
+4\pi_1 + 8\pi_2 + 8\pi_3 = 0
+\end{cases}</script><p>写成矩阵形式，即</p>
+<script type="math/tex; mode=display">\begin{pmatrix} 4 & 16 & 24 \\ 4 & 24 & 16 \\ 4 & 8 & 8 \end{pmatrix} \begin{pmatrix} \pi_1 \\ \pi_2 \\ \pi_3 \end{pmatrix} = \begin{pmatrix} 4 \\ 12 \\ 0 \end{pmatrix}</script><p>解得</p>
+<script type="math/tex; mode=display">\begin{pmatrix} \pi_1 \\ \pi_2 \\ \pi_3 \end{pmatrix} = \begin{pmatrix} -4/3 \\ 5/6 \\ -1/6 \end{pmatrix}</script><p>于是该期权在上升节点的价格，等于这个复制组合在$t=1$时刻的价值</p>
+<script type="math/tex; mode=display">P_1(H) = \begin{pmatrix} 2 & 8 & 8 \end{pmatrix} \begin{pmatrix} -4/3 \\ 5/6 \\ -1/6 \end{pmatrix} = \frac{8}{3}</script><p>再用等价鞅测度验算一遍。在风险中性概率$(1/3,1/3,1/3)$之下，折现期望为</p>
+<script type="math/tex; mode=display">P_1(H) = \gamma_1 \mathbb{E}^{\mathbb{Q}}[H] = \frac{1}{2}\left( \frac{1}{3}\cdot 4 + \frac{1}{3}\cdot 12 \right) = \frac{8}{3}</script><p>两条路径再次精确吻合。沿着树的每一个节点递归地重复这一计算（下降节点与$t=0$节点的计算完全类似），最终即可回溯得到期权在$t=0$时刻的价格。这正是完备市场里衍生品定价的标准流程：从终期现金流出发，逐层倒推。</p>
+<h1 id="定理证明"><a href="#定理证明" class="headerlink" title="定理证明"></a>定理证明</h1><p>第二基本定理的完整证明同样分两侧。先证充分性：若等价鞅测度唯一，则市场完备。设市场无套利（这是完备性定义的前提），等价鞅测度唯一，记这个唯一的测度为$\mathbb{Q}$。我们需要证明任一衍生品$H$都可实现。考虑$H$的折现价格过程</p>
+<script type="math/tex; mode=display">\hat{H}_t = \mathbb{E}^{\mathbb{Q}}[ \hat{H}_T \mid \mathcal{F}_t ]</script><p>由条件期望的定义，$\hat{H}_t$是一个$\mathbb{Q}$鞅。关键在于，在一个有限状态空间里，鞅表示定理(Martingale Representation Theorem)告诉我们：若过滤由资产价格过程生成，且等价鞅测度唯一，则任何一个$\mathbb{Q}$鞅都可以表示成风险资产折现价格增量的随机积分。换言之，存在一个持仓过程$\pi$，使得</p>
+<script type="math/tex; mode=display">\hat{H}_t = \hat{H}_0 + \sum_{\tau=1}^{t} \pi_{\tau} \Delta \hat{S}_{\tau}</script><p>这正是第三篇中自融资策略折现价值的表达式。于是取$\hat{H}_0$作为初始投资，$\pi$作为风险资产持仓，再配以恰当的无风险资产持仓（第三篇已说明该配平项唯一存在），便得到一个自融资策略，其终期价值恰好等于$H$。故$H$可实现，市场完备。</p>
+<p>再证必要性：若市场完备，则等价鞅测度唯一。用反证法，假设存在两个不同的等价鞅测度$\mathbb{Q}_1,\mathbb{Q}_2$。由于它们不同，必存在某个事件$A$使得$\mathbb{Q}_1(A)\neq\mathbb{Q}_2(A)$。考虑一个在事件$A$发生时支付$1$、否则支付$0$的「数字衍生品」$H=\mathbf{1}_A$。市场完备意味着$H$可实现，即存在自融资策略复制它，于是$H$的价格被唯一确定为该复制组合的初始成本。但另一方面，在无套利之下，$H$的价格又必须等于$\mathbb{E}^{\mathbb{Q}_i}[\hat{H}]$，而$\mathbb{E}^{\mathbb{Q}_1}[\hat{H}]=\mathbb{Q}_1(A)\neq\mathbb{Q}_2(A)=\mathbb{E}^{\mathbb{Q}_2}[\hat{H}]$，这与价格的唯一性矛盾。因此等价鞅测度必唯一。定理证毕。</p>
+<p>值得一提的是，必要性这一侧的证明恰好呼应了前文「多状态模型」里那个衍生品出现两个价格的例子——那里正是因为等价鞅测度不唯一，才导致定价失去了唯一性。第二基本定理以最凝练的方式把这个直觉固定了下来。</p>
+<h1 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h1><p>回顾本篇，我们补齐了衍生品定价理论的另一半。前半部分正面处理了多状态模型：当状态数超过资产所能覆盖的范围时，复制投资组合的方程组由「恰好可解」退化为「方程多于未知数」，等价鞅测度也由「唯一」退化为「无穷多个」，价格随之失去唯一性。后半部分引入市场完备的概念，并给出了资产定价第二基本定理：在无套利的前提下，市场完备当且仅当等价鞅测度唯一。</p>
+<p>至此，两条基本定理共同构成了现代衍生品定价理论的骨架。第一定理说「无套利 ⇔ 等价鞅测度存在」，回答了定价的可行性；第二定理说「市场完备 ⇔ 等价鞅测度唯一」，回答了价格的唯一性。当两者同时满足，一个衍生品便有了唯一、确定、可复制的价格，而这正是从二项树模型到著名的布莱克–斯科尔斯(Black-Scholes)公式这一整条理论长河共同的源头。事实上，看似抽象的「鞅测度」与「完备性」，说到底不过是在追问两个再朴素不过的问题：这笔交易公平吗？这个价格唯一吗？金融工程的精妙之处，正在于把这两个朴素的问题，锤炼成了两行可以严格证明的定理。</p>
+
+      
+    </div>
+
+    
+
+    
+    
+    
+
+    
+
+    
+      <div>
+        <div style="padding: 10px 0; margin: 20px auto; width: 90%; text-align: center;">
+  <div></div>
+  <button id="rewardButton" disable="enable" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display='block';} else {qr.style.display='none'}">
+    <span>打赏</span>
+  </button>
+  <div id="QR" style="display: none;">
+
+    
+      <div id="wechat" style="display: inline-block">
+        <img id="wechat_qr" src="/images/rewards/wechatpay.jpg" alt="OnceBeta 微信支付"/>
+        <p>微信支付</p>
+      </div>
+    
+
+    
+      <div id="alipay" style="display: inline-block">
+        <img id="alipay_qr" src="/images/rewards/alipay.jpg" alt="OnceBeta 支付宝"/>
+        <p>支付宝</p>
+      </div>
+    
+
+    
+
+  </div>
+</div>
+
+      </div>
+    
+
+    
+
+    <footer class="post-footer">
+      
+        <div class="post-tags">
+          
+            <a href="/tags/Finance/" rel="tag"># Finance</a>
+          
+            <a href="/tags/Financial-Engineering/" rel="tag"># Financial Engineering</a>
+          
+        </div>
+      
+
+      
+      
+        <div class="post-widgets">
+        
+
+        
+
+        
+          
+          <div class="social_share">
+            
+            
+               <div id="needsharebutton-postbottom">
+                 <span class="btn">
+                    <i class="fa fa-share-alt" aria-hidden="true"></i>
+                 </span>
+               </div>
+            
+          </div>
+        
+        </div>
+      
+      
+
+      
+        <div class="post-nav">
+          <div class="post-nav-next post-nav-item">
+            
+              <a href="/2025/10/01/2025-10-01--Financial-Engineering-3/" rel="next" title="金融工程（三）：多期模型与资产定价基本定理">
+                <i class="fa fa-chevron-left"></i> 金融工程（三）：多期模型与资产定价基本定理
+              </a>
+            
+          </div>
+
+          <span class="post-nav-divider"></span>
+
+          <div class="post-nav-prev post-nav-item">
+            
+              <a href="/2025/10/09/2025-10-09--Das-Kapital-3/" rel="prev" title="资本论学习笔记（三）：谈谈资本回报率与经济增长率之关系">
+                资本论学习笔记（三）：谈谈资本回报率与经济增长率之关系 <i class="fa fa-chevron-right"></i>
+              </a>
+            
+          </div>
+        </div>
+      
+
+      
+      
+    </footer>
+  </div>
+  
+  
+  
+  </article>
+
+
+  </div>
+
+
+          </div>
+          
+
+  
+    <div class="comments" id="comments">
+    </div>
+  
+
+
+
+        </div>
+        
+          
+  
+  <div class="sidebar-toggle">
+    <div class="sidebar-toggle-line-wrap">
+      <span class="sidebar-toggle-line sidebar-toggle-line-first"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-middle"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-last"></span>
+    </div>
+  </div>
+
+  <aside id="sidebar" class="sidebar">
+    
+    <div class="sidebar-inner">
+
+      
+
+      
+        <ul class="sidebar-nav motion-element">
+          <li class="sidebar-nav-toc sidebar-nav-active" data-target="post-toc-wrap">
+            文章目录
+          </li>
+          <li class="sidebar-nav-overview" data-target="site-overview-wrap">
+            站点概览
+          </li>
+        </ul>
+      
+
+      <section class="site-overview-wrap sidebar-panel">
+        <div class="site-overview">
+          <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+            
+              <p class="site-author-name" itemprop="name">OnceBeta</p>
+              <p class="site-description motion-element" itemprop="description"></p>
+          </div>
+
+          
+            <nav class="site-state motion-element">
+              
+                <div class="site-state-item site-state-posts">
+                
+                  <a href="/archives/%20%7C%7C%20archive">
+                
+                    <span class="site-state-item-count">90</span>
+                    <span class="site-state-item-name">日志</span>
+                  </a>
+                </div>
+              
+
+              
+                
+                
+                <div class="site-state-item site-state-categories">
+                  <a href="/categories/index.html">
+                    
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                    <span class="site-state-item-count">19</span>
+                    <span class="site-state-item-name">分类</span>
+                  </a>
+                </div>
+              
+
+              
+                
+                
+                <div class="site-state-item site-state-tags">
+                  <a href="/tags/index.html">
+                    
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                    <span class="site-state-item-count">58</span>
+                    <span class="site-state-item-name">标签</span>
+                  </a>
+                </div>
+              
+            </nav>
+          
+
+          
+            <div class="feed-link motion-element">
+              <a href="/atom.xml" rel="alternate">
+                <i class="fa fa-rss"></i>
+                RSS
+              </a>
+            </div>
+          
+
+          
+            <div class="links-of-author motion-element">
+              
+                <span class="links-of-author-item">
+                  <a href="https://github.com/oncebeta" target="_blank" title="GitHub"><i class="fa fa-fw fa-github"></i>GitHub</a>
+                  
+                </span>
+              
+                <span class="links-of-author-item">
+                  <a href="mailto:oncebeta@hotmail.com" target="_blank" title="E-Mail"><i class="fa fa-fw fa-envelope"></i>E-Mail</a>
+                  
+                </span>
+              
+            </div>
+          
+
+          
+          
+
+          
+          
+
+          
+            
+          
+          
+
+        </div>
+      </section>
+
+      
+      <!--noindex-->
+        <section class="post-toc-wrap motion-element sidebar-panel sidebar-panel-active">
+          <div class="post-toc">
+
+            
+              
+            
+
+            
+              <div class="post-toc-content"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%BC%95%E5%AD%90"><span class="nav-number">1.</span> <span class="nav-text">引子</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%A4%9A%E7%8A%B6%E6%80%81%E6%A8%A1%E5%9E%8B"><span class="nav-number">2.</span> <span class="nav-text">多状态模型</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%97%A0%E5%A5%97%E5%88%A9%E5%88%A4%E6%8D%AE"><span class="nav-number">3.</span> <span class="nav-text">无套利判据</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E4%B8%AA%E4%BE%8B%E5%AD%90"><span class="nav-number">4.</span> <span class="nav-text">一个例子</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%B8%82%E5%9C%BA%E5%AE%8C%E5%A4%87"><span class="nav-number">5.</span> <span class="nav-text">市场完备</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E5%9F%BA%E6%9C%AC%E5%AE%9A%E7%90%86"><span class="nav-number">6.</span> <span class="nav-text">第二基本定理</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%89%E8%B5%84%E4%BA%A7%E6%A8%A1%E5%9E%8B"><span class="nav-number">7.</span> <span class="nav-text">三资产模型</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%AE%9A%E7%90%86%E8%AF%81%E6%98%8E"><span class="nav-number">8.</span> <span class="nav-text">定理证明</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">9.</span> <span class="nav-text">总结</span></a></li></ol></div>
+            
+
+          </div>
+        </section>
+      <!--/noindex-->
+      
+
+      
+
+    </div>
+  </aside>
+
+
+        
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="footer-inner">
+        <div class="copyright"> &copy; 2017 – <span itemprop="copyrightYear">2026</span>
+  <span class="with-love" id="animate">
+    <i class="fa fa-user"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">OnceBeta</span>
+
+  
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-area-chart"></i>
+    </span>
+    
+    <span title="站点总字数">271k</span>
+  
+
+  
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    
+    <span title="站点阅读时长">4:07</span>
+  
+</div>
+
+
+
+
+  <div class="powered-by">由 <a class="theme-link" target="_blank" href="https://hexo.io">Hexo</a> 强力驱动 v6.3.0</div>
+
+
+
+  <span class="post-meta-divider">|</span>
+
+
+
+  <div class="theme-info">主题 – <a class="theme-link" target="_blank" href="https://theme-next.org">NexT.Gemini</a> v6.5.0</div>
+
+
+
+  <div class="footer-custom">Hosted by <a target="_blank" rel="external nofollow" href="https://github.com"><b>Github Pages</b></a></div>
+
+
+        
+<div class="busuanzi-count">
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+  
+    <span class="site-uv" title="总访客量">
+      <i class="fa fa-user"></i>
+      <span>328</span><span class="busuanzi-value" id="busuanzi_value_site_uv" style="position: relative; top: 0px; left: -5px"></span>
+    </span>
+  
+
+  
+</div>
+
+
+
+
+
+
+
+
+
+        
+      </div>
+    </footer>
+
+    
+      <div class="back-to-top">
+        <i class="fa fa-arrow-up"></i>
+        
+      </div>
+    
+
+    
+	
+    
+
+    
+  </div>
+
+  
+
+<script type="text/javascript">
+  if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
+    window.Promise = null;
+  }
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <script type="text/javascript" src="/lib/jquery/index.js?v=2.1.3"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/velocity/velocity.min.js?v=1.2.1"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/velocity/velocity.ui.min.js?v=1.2.1"></script>
+  
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/utils.js?v=6.5.0"></script>
+
+  <script type="text/javascript" src="/js/src/motion.js?v=6.5.0"></script>
+
+
+
+  
+  
+
+
+  <script type="text/javascript" src="/js/src/affix.js?v=6.5.0"></script>
+
+  <script type="text/javascript" src="/js/src/schemes/pisces.js?v=6.5.0"></script>
+
+
+
+  
+  <script type="text/javascript" src="/js/src/scrollspy.js?v=6.5.0"></script>
+<script type="text/javascript" src="/js/src/post-details.js?v=6.5.0"></script>
+
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/bootstrap.js?v=6.5.0"></script>
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+
+  <script src="//cdn1.lncld.net/static/js/3.0.4/av-min.js"></script>
+  
+  
+  <script src="//unpkg.com/valine/dist/Valine.min.js"></script>
+  
+  <script type="text/javascript">
+    var GUEST = ['nick','mail','link'];
+    var guest = 'nick,mail,link';
+    guest = guest.split(',').filter(function (item) {
+      return GUEST.indexOf(item)>-1;
+    });
+    new Valine({
+        el: '#comments' ,
+        verify: false,
+        notify: false,
+        appId: 'A0LxPIblZQraE1pE3wgja77R-gzGzoHsz',
+        appKey: 'FEfFb3db4snjoaypNLO03CBL',
+        placeholder: 'Just go go',
+        avatar:'mm',
+        meta:guest,
+        pageSize:'10' || 10,
+        visitor: false
+    });
+  </script>
+
+
+
+  
+
+  <script type="text/javascript">
+    // Popup Window;
+    var isfetched = false;
+    var isXml = true;
+    // Search DB path;
+    var search_path = "search.xml";
+    if (search_path.length === 0) {
+      search_path = "search.xml";
+    } else if (/json$/i.test(search_path)) {
+      isXml = false;
+    }
+    var path = "/" + search_path;
+    // monitor main search box;
+
+    var onPopupClose = function (e) {
+      $('.popup').hide();
+      $('#local-search-input').val('');
+      $('.search-result-list').remove();
+      $('#no-result').remove();
+      $(".local-search-pop-overlay").remove();
+      $('body').css('overflow', '');
+    }
+
+    function proceedsearch() {
+      $("body")
+        .append('<div class="search-popup-overlay local-search-pop-overlay"></div>')
+        .css('overflow', 'hidden');
+      $('.search-popup-overlay').click(onPopupClose);
+      $('.popup').toggle();
+      var $localSearchInput = $('#local-search-input');
+      $localSearchInput.attr("autocapitalize", "none");
+      $localSearchInput.attr("autocorrect", "off");
+      $localSearchInput.focus();
+    }
+
+    // search function;
+    var searchFunc = function(path, search_id, content_id) {
+      'use strict';
+
+      // start loading animation
+      $("body")
+        .append('<div class="search-popup-overlay local-search-pop-overlay">' +
+          '<div id="search-loading-icon">' +
+          '<i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>' +
+          '</div>' +
+          '</div>')
+        .css('overflow', 'hidden');
+      $("#search-loading-icon").css('margin', '20% auto 0 auto').css('text-align', 'center');
+
+      
+
+      $.ajax({
+        url: path,
+        dataType: isXml ? "xml" : "json",
+        async: true,
+        success: function(res) {
+          // get the contents from search data
+          isfetched = true;
+          $('.popup').detach().appendTo('.header-inner');
+          var datas = isXml ? $("entry", res).map(function() {
+            return {
+              title: $("title", this).text(),
+              content: $("content",this).text(),
+              url: $("url" , this).text()
+            };
+          }).get() : res;
+          var input = document.getElementById(search_id);
+          var resultContent = document.getElementById(content_id);
+          var inputEventFunction = function() {
+            var searchText = input.value.trim().toLowerCase();
+            var keywords = searchText.split(/[\s\-]+/);
+            if (keywords.length > 1) {
+              keywords.push(searchText);
+            }
+            var resultItems = [];
+            if (searchText.length > 0) {
+              // perform local searching
+              datas.forEach(function(data) {
+                var isMatch = false;
+                var hitCount = 0;
+                var searchTextCount = 0;
+                var title = data.title.trim();
+                var titleInLowerCase = title.toLowerCase();
+                var content = data.content.trim().replace(/<[^>]+>/g,"");
+                
+                var contentInLowerCase = content.toLowerCase();
+                var articleUrl = decodeURIComponent(data.url);
+                var indexOfTitle = [];
+                var indexOfContent = [];
+                // only match articles with not empty titles
+                if(title != '') {
+                  keywords.forEach(function(keyword) {
+                    function getIndexByWord(word, text, caseSensitive) {
+                      var wordLen = word.length;
+                      if (wordLen === 0) {
+                        return [];
+                      }
+                      var startPosition = 0, position = [], index = [];
+                      if (!caseSensitive) {
+                        text = text.toLowerCase();
+                        word = word.toLowerCase();
+                      }
+                      while ((position = text.indexOf(word, startPosition)) > -1) {
+                        index.push({position: position, word: word});
+                        startPosition = position + wordLen;
+                      }
+                      return index;
+                    }
+
+                    indexOfTitle = indexOfTitle.concat(getIndexByWord(keyword, titleInLowerCase, false));
+                    indexOfContent = indexOfContent.concat(getIndexByWord(keyword, contentInLowerCase, false));
+                  });
+                  if (indexOfTitle.length > 0 || indexOfContent.length > 0) {
+                    isMatch = true;
+                    hitCount = indexOfTitle.length + indexOfContent.length;
+                  }
+                }
+
+                // show search results
+
+                if (isMatch) {
+                  // sort index by position of keyword
+
+                  [indexOfTitle, indexOfContent].forEach(function (index) {
+                    index.sort(function (itemLeft, itemRight) {
+                      if (itemRight.position !== itemLeft.position) {
+                        return itemRight.position - itemLeft.position;
+                      } else {
+                        return itemLeft.word.length - itemRight.word.length;
+                      }
+                    });
+                  });
+
+                  // merge hits into slices
+
+                  function mergeIntoSlice(text, start, end, index) {
+                    var item = index[index.length - 1];
+                    var position = item.position;
+                    var word = item.word;
+                    var hits = [];
+                    var searchTextCountInSlice = 0;
+                    while (position + word.length <= end && index.length != 0) {
+                      if (word === searchText) {
+                        searchTextCountInSlice++;
+                      }
+                      hits.push({position: position, length: word.length});
+                      var wordEnd = position + word.length;
+
+                      // move to next position of hit
+
+                      index.pop();
+                      while (index.length != 0) {
+                        item = index[index.length - 1];
+                        position = item.position;
+                        word = item.word;
+                        if (wordEnd > position) {
+                          index.pop();
+                        } else {
+                          break;
+                        }
+                      }
+                    }
+                    searchTextCount += searchTextCountInSlice;
+                    return {
+                      hits: hits,
+                      start: start,
+                      end: end,
+                      searchTextCount: searchTextCountInSlice
+                    };
+                  }
+
+                  var slicesOfTitle = [];
+                  if (indexOfTitle.length != 0) {
+                    slicesOfTitle.push(mergeIntoSlice(title, 0, title.length, indexOfTitle));
+                  }
+
+                  var slicesOfContent = [];
+                  while (indexOfContent.length != 0) {
+                    var item = indexOfContent[indexOfContent.length - 1];
+                    var position = item.position;
+                    var word = item.word;
+                    // cut out 100 characters
+                    var start = position - 20;
+                    var end = position + 80;
+                    if(start < 0){
+                      start = 0;
+                    }
+                    if (end < position + word.length) {
+                      end = position + word.length;
+                    }
+                    if(end > content.length){
+                      end = content.length;
+                    }
+                    slicesOfContent.push(mergeIntoSlice(content, start, end, indexOfContent));
+                  }
+
+                  // sort slices in content by search text's count and hits' count
+
+                  slicesOfContent.sort(function (sliceLeft, sliceRight) {
+                    if (sliceLeft.searchTextCount !== sliceRight.searchTextCount) {
+                      return sliceRight.searchTextCount - sliceLeft.searchTextCount;
+                    } else if (sliceLeft.hits.length !== sliceRight.hits.length) {
+                      return sliceRight.hits.length - sliceLeft.hits.length;
+                    } else {
+                      return sliceLeft.start - sliceRight.start;
+                    }
+                  });
+
+                  // select top N slices in content
+
+                  var upperBound = parseInt('1');
+                  if (upperBound >= 0) {
+                    slicesOfContent = slicesOfContent.slice(0, upperBound);
+                  }
+
+                  // highlight title and content
+
+                  function highlightKeyword(text, slice) {
+                    var result = '';
+                    var prevEnd = slice.start;
+                    slice.hits.forEach(function (hit) {
+                      result += text.substring(prevEnd, hit.position);
+                      var end = hit.position + hit.length;
+                      result += '<b class="search-keyword">' + text.substring(hit.position, end) + '</b>';
+                      prevEnd = end;
+                    });
+                    result += text.substring(prevEnd, slice.end);
+                    return result;
+                  }
+
+                  var resultItem = '';
+
+                  if (slicesOfTitle.length != 0) {
+                    resultItem += "<li><a href='" + articleUrl + "' class='search-result-title'>" + highlightKeyword(title, slicesOfTitle[0]) + "</a>";
+                  } else {
+                    resultItem += "<li><a href='" + articleUrl + "' class='search-result-title'>" + title + "</a>";
+                  }
+
+                  slicesOfContent.forEach(function (slice) {
+                    resultItem += "<a href='" + articleUrl + "'>" +
+                      "<p class=\"search-result\">" + highlightKeyword(content, slice) +
+                      "...</p>" + "</a>";
+                  });
+
+                  resultItem += "</li>";
+                  resultItems.push({
+                    item: resultItem,
+                    searchTextCount: searchTextCount,
+                    hitCount: hitCount,
+                    id: resultItems.length
+                  });
+                }
+              })
+            };
+            if (keywords.length === 1 && keywords[0] === "") {
+              resultContent.innerHTML = '<div id="no-result"><i class="fa fa-search fa-5x" /></div>'
+            } else if (resultItems.length === 0) {
+              resultContent.innerHTML = '<div id="no-result"><i class="fa fa-frown-o fa-5x" /></div>'
+            } else {
+              resultItems.sort(function (resultLeft, resultRight) {
+                if (resultLeft.searchTextCount !== resultRight.searchTextCount) {
+                  return resultRight.searchTextCount - resultLeft.searchTextCount;
+                } else if (resultLeft.hitCount !== resultRight.hitCount) {
+                  return resultRight.hitCount - resultLeft.hitCount;
+                } else {
+                  return resultRight.id - resultLeft.id;
+                }
+              });
+              var searchResultList = '<ul class=\"search-result-list\">';
+              resultItems.forEach(function (result) {
+                searchResultList += result.item;
+              })
+              searchResultList += "</ul>";
+              resultContent.innerHTML = searchResultList;
+            }
+          }
+
+          if ('auto' === 'auto') {
+            input.addEventListener('input', inputEventFunction);
+          } else {
+            $('.search-icon').click(inputEventFunction);
+            input.addEventListener('keypress', function (event) {
+              if (event.keyCode === 13) {
+                inputEventFunction();
+              }
+            });
+          }
+
+          // remove loading animation
+          $(".local-search-pop-overlay").remove();
+          $('body').css('overflow', '');
+
+          proceedsearch();
+        }
+      });
+    }
+
+    // handle and trigger popup window;
+    $('.popup-trigger').click(function(e) {
+      e.stopPropagation();
+      if (isfetched === false) {
+        searchFunc(path, 'local-search-input', 'local-search-result');
+      } else {
+        proceedsearch();
+      };
+    });
+
+    $('.popup-btn-close').click(onPopupClose);
+    $('.popup').click(function(e){
+      e.stopPropagation();
+    });
+    $(document).on('keyup', function (event) {
+      var shouldDismissSearchPopup = event.which === 27 &&
+        $('.search-popup').is(':visible');
+      if (shouldDismissSearchPopup) {
+        onPopupClose();
+      }
+    });
+  </script>
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+  
+
+  
+  
+
+  
+    
+      <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"]  ],
+        processEscapes: true,
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      TeX: {equationNumbers: { autoNumber: "AMS" }}
+    });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Queue(function() {
+      var all = MathJax.Hub.getAllJax(), i;
+        for (i=0; i < all.length; i += 1) {
+          all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+</script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+
+    
+  
+
+
+  
+  
+  
+  <!-- <script src="/lib/needsharebutton/needsharebutton.js"></script> -->
+  <script src="//cdn.jsdelivr.net/gh/theme-next/theme-next-needmoreshare2@1/needsharebutton.min.js"></script>
+
+  <script>
+    
+      pbOptions = {};
+      
+          pbOptions.iconStyle = "default";
+      
+          pbOptions.boxForm = "horizontal";
+      
+          pbOptions.position = "topCenter";
+      
+          pbOptions.networks = "Weibo,Wechat,Douban,QQZone,Twitter,Facebook";
+      
+      new needShareButton('#needsharebutton-postbottom', pbOptions);
+    
+    
+  </script>
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+</body>
+</html>
