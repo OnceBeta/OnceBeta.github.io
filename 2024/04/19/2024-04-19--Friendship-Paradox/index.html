@@ -126,7 +126,7 @@
 <meta property="og:image" content="http://once4623.site/images/2024-04-08--Friendship-Paradox/2.png">
 <meta property="og:image" content="http://once4623.site/images/2024-04-08--Friendship-Paradox/3.png">
 <meta property="article:published_time" content="2024-04-19T12:22:08.000Z">
-<meta property="article:modified_time" content="2026-12-05T23:25:50.073Z">
+<meta property="article:modified_time" content="2026-12-07T22:16:10.413Z">
 <meta property="article:author" content="OnceBeta">
 <meta property="article:tag" content="Mathematics">
 <meta property="article:tag" content="Probability">
@@ -512,7 +512,7 @@
 <p><img src="/images/2024-04-08--Friendship-Paradox/3.png" alt="Interest Rate"></p>
 <p>假设在一个无向图$G = (V, E)$中，对于一个随机的点，平均而言有$\mu$条边与之相连，则我们有</p>
 <script type="math/tex; mode=display">\mu =\frac{ {\textstyle \sum_{v\in V} d(v)} }{|V|} =\frac{2|E|}{|V|}</script><p>而要计算平局一个人所有朋友的平均朋友数，可以通过随机选择一个人，然后计算他的朋友平均有多少朋友。这相当于在对应的无向图中，随机地选择一条边，和该边的一个端点，再计算该点的度数，即</p>
-<script type="math/tex; mode=display">\frac{1}{2}\frac{d(v)}{|E|}</script><p>这里之所以要乘$\frac{1} {2}$，是因为每条边都有两个顶点，我们在取遍所有边的过程中，每个顶点都会被取到两次。于是我们所要求的“每个人朋友的朋友人数的平均数”，就可以用下式来表示：</p>
+<script type="math/tex; mode=display">\frac{1}{2}\frac{d(v)}{|E|}</script><p>这里之所以要乘$\frac{1} {2}$，是因为每条边都有两个顶点，我们在取遍所有边的过程中，每个顶点都会被取到两次。于是我们所要求的「每个人朋友的朋友人数的平均数」，就可以用下式来表示：</p>
 <script type="math/tex; mode=display">\textstyle \sum_{v\in V} (\frac{1}{2}\frac{d(v)}{|E|})d(v) = \frac{\textstyle \sum_{v\in V} {d(v)}^2}{2|E| }</script><p>由方差的定义，可得：</p>
 <script type="math/tex; mode=display">\frac{\sum_{v\in V}{d(v)}^2 }{|V|} = \mu^2 + \sigma^2</script><p>其中$\sigma^2$为$d(v)$的方差，由此可得：</p>
 <script type="math/tex; mode=display">\frac{\textstyle \sum_{v\in V} {d(v)}^2}{2|E| } = \frac{|V|}{2|E|}(\mu^2 + \sigma^2) = \frac{\mu^2 + \sigma^2}{\mu} = \mu + \frac{\sigma^2}{\mu}</script><p>由定义可得$\mu , \sigma$显然都是不小于0的常数，因此$\mu + \frac{\sigma^2}{\mu} \geq \mu$</p>

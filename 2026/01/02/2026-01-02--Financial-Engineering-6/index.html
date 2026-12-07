@@ -117,7 +117,7 @@
 
   <meta name="description" content="引子至此，本系列前五篇文章都建立在一个共同的、却也颇为克制的假设之上：时间是离散的。我们只关心价格在$t&#x3D;0,1,\cdots,T$这些孤立的节点上取值，至于两个节点之间发生了什么，一律视而不见。这个假设让数学变得清爽，却也让模型与真实市场之间始终隔着一层纱——毕竟现实中的价格是连续跳动、每时每刻都在变动的，交易者也可以在任意时刻下单。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="金融工程（六）：连续时间模型与 Black-Scholes 公式">
+<meta property="og:title" content="金融工程（六）：连续时间模型与Black-Scholes公式">
 <meta property="og:url" content="http://once4623.site/2026/01/02/2026-01-02--Financial-Engineering-6/index.html">
 <meta property="og:site_name" content="醉仙阁">
 <meta property="og:description" content="引子至此，本系列前五篇文章都建立在一个共同的、却也颇为克制的假设之上：时间是离散的。我们只关心价格在$t&#x3D;0,1,\cdots,T$这些孤立的节点上取值，至于两个节点之间发生了什么，一律视而不见。这个假设让数学变得清爽，却也让模型与真实市场之间始终隔着一层纱——毕竟现实中的价格是连续跳动、每时每刻都在变动的，交易者也可以在任意时刻下单。">
@@ -127,7 +127,7 @@
 <meta property="og:image" content="http://once4623.site/images/2026-01-02--Financial-Engineering-6/4.png">
 <meta property="og:image" content="http://once4623.site/images/2026-01-02--Financial-Engineering-6/3.png">
 <meta property="article:published_time" content="2026-01-02T14:25:37.000Z">
-<meta property="article:modified_time" content="2026-12-07T13:11:52.507Z">
+<meta property="article:modified_time" content="2026-12-07T22:16:10.497Z">
 <meta property="article:author" content="OnceBeta">
 <meta property="article:tag" content="Finance">
 <meta property="article:tag" content="Financial Engineering">
@@ -151,7 +151,7 @@
   };
 </script>
 
-  <title>金融工程（六）：连续时间模型与 Black-Scholes 公式 | 醉仙阁</title>
+  <title>金融工程（六）：连续时间模型与Black-Scholes公式 | 醉仙阁</title>
   
 
 
@@ -388,7 +388,7 @@
 
         
         
-          <h1 class="post-title" itemprop="name headline">金融工程（六）：连续时间模型与 Black-Scholes 公式
+          <h1 class="post-title" itemprop="name headline">金融工程（六）：连续时间模型与Black-Scholes公式
               
             
           </h1>
@@ -469,7 +469,7 @@
                 
                   <span class="post-meta-item-text">本文字数：</span>
                 
-                <span title="本文字数">8.9k</span>
+                <span title="本文字数">8.8k</span>
               
 
               
@@ -504,7 +504,7 @@
 
       
         <h1 id="引子"><a href="#引子" class="headerlink" title="引子"></a>引子</h1><p>至此，本系列前五篇文章都建立在一个共同的、却也颇为克制的假设之上：时间是离散的。我们只关心价格在$t=0,1,\cdots,T$这些孤立的节点上取值，至于两个节点之间发生了什么，一律视而不见。这个假设让数学变得清爽，却也让模型与真实市场之间始终隔着一层纱——毕竟现实中的价格是连续跳动、每时每刻都在变动的，交易者也可以在任意时刻下单。<span id="more"></span></p>
-<p>本篇要做的，就是揭开这层纱。我们把时间从离散节点延展成连续的一条线，让资产价格由一条随机运动的连续轨迹来描述，进而引出贯穿现代金融的三大支柱：布朗运动(Brownian Motion)、随机微分方程(Stochastic Differential Equation)以及著名的 Black-Scholes 公式。这是此前所有铺垫——无套利、等价鞅测度、完备性、Girsanov 定理——汇聚成一条完整定价公式的地方，也是系列从离散走向连续的枢纽之篇。</p>
+<p>本篇要做的，就是揭开这层纱。我们把时间从离散节点延展成连续的一条线，让资产价格由一条随机运动的连续轨迹来描述，进而引出贯穿现代金融的三大支柱：布朗运动(Brownian Motion)、随机微分方程(Stochastic Differential Equation)以及著名的Black-Scholes公式。这是此前所有铺垫——无套利、等价鞅测度、完备性、Girsanov定理——汇聚成一条完整定价公式的地方，也是系列从离散走向连续的枢纽之篇。</p>
 <h1 id="布朗运动"><a href="#布朗运动" class="headerlink" title="布朗运动"></a>布朗运动</h1><p>连续时间模型的起点，是一个被物理学家、数学家与金融学家反复讲述的经典对象：布朗运动。十九世纪初，植物学家<em>Robert Brown</em>在显微镜下观察到，悬浮在水中的花粉微粒会永不停歇地做无规则的抖动；将近一个世纪后，<em>Einstein</em>给出了这一现象的定量解释，而<em>Wiener</em>则为其奠定了严格的数学基础。今天，这个看似属于物理学的对象，成了金融数学里刻画「价格随机游走」的标准工具。</p>
 <p>在数学上，一维标准布朗运动$W_t$是一个满足以下三条性质的连续时间随机过程：</p>
 <ol>
@@ -512,7 +512,7 @@
 <li>独立增量：对任意的$0 \le t<em>0 &lt; t_1 &lt; \cdots &lt; t_n$，增量$W</em>{t<em>1}-W</em>{t<em>0}, W</em>{t<em>2}-W</em>{t<em>1}, \cdots, W</em>{t<em>n}-W</em>{t_{n-1}}$相互独立；</li>
 <li>正态增量：对任意的$0 \le s &lt; t$，增量服从正态分布$W_t - W_s \sim \mathcal{N}(0, t-s)$。</li>
 </ol>
-<p>这三条性质合在一起，刻画了「最纯粹的随机游走」：它每一步的方向与大小都毫无记忆，且随着时间间隔的拉长，位移的方差线性增长。值得注意的是，布朗运动几乎必然处处连续却又处处不可微——它的轨迹是一条连续的折线，却处处没有切线。这一点看似只是数学上的怪癖，却正是理解后文随机积分与 Itô 公式的关键。</p>
+<p>这三条性质合在一起，刻画了「最纯粹的随机游走」：它每一步的方向与大小都毫无记忆，且随着时间间隔的拉长，位移的方差线性增长。值得注意的是，布朗运动几乎必然处处连续却又处处不可微——它的轨迹是一条连续的折线，却处处没有切线。这一点看似只是数学上的怪癖，却正是理解后文随机积分与Itô公式的关键。</p>
 <p><img src="/images/2026-01-02--Financial-Engineering-6/1.png" alt="布朗运动"></p>
 <p>由正态增量的性质立刻可以推出两个常用结论。其一，$W_t$本身服从$\mathcal{N}(0,t)$；其二，对任意$t$，$\mathbb{E}[W_t^2]=t$，而$\mathbb{E}[W_t^4]=3t^2$。进一步，考虑一个微小的时间增量$\mathrm{d}t$，其上的增量$\mathrm{d}W_t$满足</p>
 <script type="math/tex; mode=display">\mathbb{E}[\mathrm{d}W_t] = 0, \qquad \mathbb{E}[(\mathrm{d}W_t)^2] = \mathrm{d}t</script><p>后者常被非正式地记作$(\mathrm{d}W_t)^2 = \mathrm{d}t$。这个「二次变差」恒等式，是随机微积分与普通微积分分道扬镳的根本原因：在普通微积分里，二阶无穷小$(\mathrm{d}t)^2$可以忽略；但在随机微积分里，$(\mathrm{d}W_t)^2$却是一阶量，绝不能丢弃。</p>
@@ -520,34 +520,34 @@
 <script type="math/tex; mode=display">\mathrm{d}S_t = \mu S_t \,\mathrm{d}t + \sigma S_t \,\mathrm{d}W_t</script><p>其中$\mu$称为漂移率(Drift)，$\sigma$称为波动率(Volatility)。这个方程的含义一目了然：价格的相对变化$\mathrm{d}S_t/S_t$由一个确定性的趋势项$\mu\,\mathrm{d}t$和一个随机项$\sigma\,\mathrm{d}W_t$共同驱动。前者给出一条向上的平均趋势，后者则叠加了不可预测的随机抖动，抖动的幅度正比于波动率$\sigma$。</p>
 <p><img src="/images/2026-01-02--Financial-Engineering-6/2.png" alt="几何布朗运动"></p>
 <p>这是一类被称为随机微分方程(SDE)的对象的特例。一般地，一个随机微分方程形如</p>
-<script type="math/tex; mode=display">\mathrm{d}X_t = \mu(X_t, t)\,\mathrm{d}t + \sigma(X_t, t)\,\mathrm{d}W_t</script><p>其中$\mu$是漂移项，$\sigma$是扩散项。理解 SDE 的核心在于：它不能像普通微分方程那样直接「逐点积分」，因为$\mathrm{d}W_t$在无穷小时间内的变化太过剧烈，无法定义通常意义下的积分。我们需要一种新的积分——Itô 积分(Itô Integral)，把「对布朗运动积分」这件事严格化。</p>
-<p>这里我们只需把握 Itô 积分的两个直观要点。第一，Itô 积分是一个鞅：形如$\int_0^t \theta_s \,\mathrm{d}W_s$的积分，在适当的可积条件下是一个鞅，其期望恒为零。第二，Itô 积分满足一条独特的乘法规则（Itô 表格）：</p>
+<script type="math/tex; mode=display">\mathrm{d}X_t = \mu(X_t, t)\,\mathrm{d}t + \sigma(X_t, t)\,\mathrm{d}W_t</script><p>其中$\mu$是漂移项，$\sigma$是扩散项。理解SDE的核心在于：它不能像普通微分方程那样直接「逐点积分」，因为$\mathrm{d}W_t$在无穷小时间内的变化太过剧烈，无法定义通常意义下的积分。我们需要一种新的积分——Itô积分(Itô Integral)，把「对布朗运动积分」这件事严格化。</p>
+<p>这里我们只需把握Itô积分的两个直观要点。第一，Itô积分是一个鞅：形如$\int_0^t \theta_s \,\mathrm{d}W_s$的积分，在适当的可积条件下是一个鞅，其期望恒为零。第二，Itô积分满足一条独特的乘法规则（Itô表格）：</p>
 <script type="math/tex; mode=display">(\mathrm{d}t)^2 = 0, \qquad \mathrm{d}t \cdot \mathrm{d}W_t = 0, \qquad (\mathrm{d}W_t)^2 = \mathrm{d}t</script><p>这三条规则直接源自布朗运动二次变差的性质，是后面一切推导的算术基础。</p>
-<h1 id="Ito-公式"><a href="#Ito-公式" class="headerlink" title="Itô 公式"></a>Itô 公式</h1><p>普通微积分的链式法则，在随机微积分中需要被 Itô 公式(Itô’s Formula)取代。设$f(t,x)$是一个光滑函数，$X_t$满足$\mathrm{d}X_t = \mu_t\,\mathrm{d}t + \sigma_t\,\mathrm{d}W_t$，那么复合过程$f(t, X_t)$的微分由下式给出：</p>
-<script type="math/tex; mode=display">\mathrm{d}f(t, X_t) = \frac{\partial f}{\partial t}\,\mathrm{d}t + \frac{\partial f}{\partial x}\,\mathrm{d}X_t + \frac{1}{2}\frac{\partial^2 f}{\partial x^2}\,(\mathrm{d}X_t)^2</script><p>与普通链式法则相比，多出来的正是最后那一项$\frac{1}{2}\frac{\partial^2 f}{\partial x^2}(\mathrm{d}X_t)^2$。它源自$(\mathrm{d}W_t)^2=\mathrm{d}t$这一事实：把$(\mathrm{d}X_t)^2$展开，并利用 Itô 表格，可得$(\mathrm{d}X_t)^2 = \sigma_t^2\,\mathrm{d}t$。于是上式等价地写为</p>
+<h1 id="Ito公式"><a href="#Ito公式" class="headerlink" title="Itô公式"></a>Itô公式</h1><p>普通微积分的链式法则，在随机微积分中需要被Itô公式(Itô’s Formula)取代。设$f(t,x)$是一个光滑函数，$X_t$满足$\mathrm{d}X_t = \mu_t\,\mathrm{d}t + \sigma_t\,\mathrm{d}W_t$，那么复合过程$f(t, X_t)$的微分由下式给出：</p>
+<script type="math/tex; mode=display">\mathrm{d}f(t, X_t) = \frac{\partial f}{\partial t}\,\mathrm{d}t + \frac{\partial f}{\partial x}\,\mathrm{d}X_t + \frac{1}{2}\frac{\partial^2 f}{\partial x^2}\,(\mathrm{d}X_t)^2</script><p>与普通链式法则相比，多出来的正是最后那一项$\frac{1}{2}\frac{\partial^2 f}{\partial x^2}(\mathrm{d}X_t)^2$。它源自$(\mathrm{d}W_t)^2=\mathrm{d}t$这一事实：把$(\mathrm{d}X_t)^2$展开，并利用Itô表格，可得$(\mathrm{d}X_t)^2 = \sigma_t^2\,\mathrm{d}t$。于是上式等价地写为</p>
 <script type="math/tex; mode=display">\mathrm{d}f(t, X_t) = \left( \frac{\partial f}{\partial t} + \mu_t \frac{\partial f}{\partial x} + \frac{1}{2}\sigma_t^2 \frac{\partial^2 f}{\partial x^2} \right)\mathrm{d}t + \sigma_t \frac{\partial f}{\partial x}\,\mathrm{d}W_t</script><p>这个「二阶项」正是随机微积分区别于普通微积分的标志：它会在衍生品定价的推导中，恰好「生成」出那个著名的二阶偏导项。</p>
-<p>作为 Itô 公式的第一个应用，我们求解几何布朗运动的显式解。令$f(t,x)=\ln x$，代入$X_t=S_t$，$\mu_t=\mu S_t$，$\sigma_t=\sigma S_t$，可得</p>
+<p>作为Itô公式的第一个应用，我们求解几何布朗运动的显式解。令$f(t,x)=\ln x$，代入$X_t=S_t$，$\mu_t=\mu S_t$，$\sigma_t=\sigma S_t$，可得</p>
 <script type="math/tex; mode=display">\mathrm{d}\ln S_t = \left( \mu - \frac{1}{2}\sigma^2 \right)\mathrm{d}t + \sigma\,\mathrm{d}W_t</script><p>两端积分，并利用$W_0=0$，得到</p>
-<script type="math/tex; mode=display">S_t = S_0 \exp\left\{ \left( \mu - \frac{1}{2}\sigma^2 \right)t + \sigma W_t \right\}</script><p>这便是几何布朗运动的显式解。值得注意的是指数中那个$\mu - \frac{1}{2}\sigma^2$：由于对数函数的凹性，$\ln S_t$的漂移并不等于$\mu$，而是被「扣掉」了$\frac{1}{2}\sigma^2$。这一项常被称为 Itô 修正项，也正是许多初学者在直觉上容易算错的地方——简单地说，我们不能想当然地认为$S_t=S_0e^{\mu t + \sigma W_t}$，那会高估价格的期望增长率。</p>
-<h1 id="风险中性定价"><a href="#风险中性定价" class="headerlink" title="风险中性定价"></a>风险中性定价</h1><p>有了连续时间的工具，我们便可以把前几篇的离散结论原封不动地搬过来。资产定价基本定理依然成立：市场无套利，当且仅当存在等价鞅测度$\mathbb{Q}$，使得折现价格过程都是鞅。Girsanov 定理在连续时间下也有一套完全平行的版本，它告诉我们：存在一个市场风险价格过程$\lambda_t$，使得在由</p>
+<script type="math/tex; mode=display">S_t = S_0 \exp\left\{ \left( \mu - \frac{1}{2}\sigma^2 \right)t + \sigma W_t \right\}</script><p>这便是几何布朗运动的显式解。值得注意的是指数中那个$\mu - \frac{1}{2}\sigma^2$：由于对数函数的凹性，$\ln S_t$的漂移并不等于$\mu$，而是被「扣掉」了$\frac{1}{2}\sigma^2$。这一项常被称为Itô修正项，也正是许多初学者在直觉上容易算错的地方——简单地说，我们不能想当然地认为$S_t=S_0e^{\mu t + \sigma W_t}$，那会高估价格的期望增长率。</p>
+<h1 id="风险中性定价"><a href="#风险中性定价" class="headerlink" title="风险中性定价"></a>风险中性定价</h1><p>有了连续时间的工具，我们便可以把前几篇的离散结论原封不动地搬过来。资产定价基本定理依然成立：市场无套利，当且仅当存在等价鞅测度$\mathbb{Q}$，使得折现价格过程都是鞅。Girsanov定理在连续时间下也有一套完全平行的版本，它告诉我们：存在一个市场风险价格过程$\lambda_t$，使得在由</p>
 <script type="math/tex; mode=display">Z_t = \exp\left\{ -\int_0^t \lambda_s \,\mathrm{d}W_s - \frac{1}{2}\int_0^t \lambda_s^2 \,\mathrm{d}s \right\}</script><p>定义的等价测度$\mathbb{Q}$之下，</p>
 <script type="math/tex; mode=display">\tilde{W}_t = W_t + \int_0^t \lambda_s \,\mathrm{d}s</script><p>是一个标准布朗运动。换言之，测度变换在连续时间下的效果，就是给布朗运动加上一个漂移。</p>
 <p>对于几何布朗运动模型，情形格外简单。市场风险价格是常数$\lambda = (\mu - r)/\sigma$，其中$r$是无风险利率。在风险中性测度$\mathbb{Q}$之下，资产价格满足</p>
-<script type="math/tex; mode=display">\mathrm{d}S_t = r S_t \,\mathrm{d}t + \sigma S_t \,\mathrm{d}\tilde{W}_t</script><p>也就是说，漂移率从真实世界的$\mu$被替换成了无风险利率$r$，波动率$\sigma$则保持不变。这正是第五篇「把风险溢价折算进新测度」在连续时间下的精确表达：风险溢价$\mu - r$被 Girsanov 变换吸收，剩下的价格过程只以无风险利率漂移，于是折现价格$e^{-rt}S_t$便成了一个$\mathbb{Q}$鞅。</p>
-<h1 id="Black-Scholes-公式"><a href="#Black-Scholes-公式" class="headerlink" title="Black-Scholes 公式"></a>Black-Scholes 公式</h1><p>现在，一切都已就绪，我们迎来了本系列的顶点：给欧式看涨期权定价。设标的资产服从几何布朗运动，无风险利率为常数$r$，期权在$T$时刻到期、执行价格为$K$。到期时看涨期权的支付为$(S_T - K)^+$。由风险中性定价原理，期权在$t$时刻的价格等于其折现支付在$\mathbb{Q}$下的条件期望：</p>
+<script type="math/tex; mode=display">\mathrm{d}S_t = r S_t \,\mathrm{d}t + \sigma S_t \,\mathrm{d}\tilde{W}_t</script><p>也就是说，漂移率从真实世界的$\mu$被替换成了无风险利率$r$，波动率$\sigma$则保持不变。这正是第五篇「把风险溢价折算进新测度」在连续时间下的精确表达：风险溢价$\mu - r$被Girsanov变换吸收，剩下的价格过程只以无风险利率漂移，于是折现价格$e^{-rt}S_t$便成了一个$\mathbb{Q}$鞅。</p>
+<h1 id="Black-Scholes公式"><a href="#Black-Scholes公式" class="headerlink" title="Black-Scholes公式"></a>Black-Scholes公式</h1><p>现在，一切都已就绪，我们迎来了本系列的顶点：给欧式看涨期权定价。设标的资产服从几何布朗运动，无风险利率为常数$r$，期权在$T$时刻到期、执行价格为$K$。到期时看涨期权的支付为$(S_T - K)^+$。由风险中性定价原理，期权在$t$时刻的价格等于其折现支付在$\mathbb{Q}$下的条件期望：</p>
 <script type="math/tex; mode=display">C(S_t, t) = e^{-r(T-t)} \mathbb{E}^{\mathbb{Q}} \left[ (S_T - K)^+ \mid \mathcal{F}_t \right]</script><p>在$\mathbb{Q}$下，$S_T$可以写成</p>
 <script type="math/tex; mode=display">S_T = S_t \exp\left\{ \left( r - \frac{1}{2}\sigma^2 \right)(T-t) + \sigma (\tilde{W}_T - \tilde{W}_t) \right\}</script><p>其中$\tilde{W}_T - \tilde{W}_t \sim \mathcal{N}(0, T-t)$。于是问题归结为对对数正态随机变量取截断期望。记$\tau = T-t$为剩余到期时间，令</p>
-<script type="math/tex; mode=display">d_1 = \frac{\ln(S_t/K) + \left( r + \frac{1}{2}\sigma^2 \right)\tau}{\sigma\sqrt{\tau}}, \qquad d_2 = d_1 - \sigma\sqrt{\tau}</script><p>经过一番不算轻松但完全初等的积分运算，我们得到著名的 Black-Scholes 公式：</p>
+<script type="math/tex; mode=display">d_1 = \frac{\ln(S_t/K) + \left( r + \frac{1}{2}\sigma^2 \right)\tau}{\sigma\sqrt{\tau}}, \qquad d_2 = d_1 - \sigma\sqrt{\tau}</script><p>经过一番不算轻松但完全初等的积分运算，我们得到著名的Black-Scholes公式：</p>
 <script type="math/tex; mode=display">C(S_t, t) = S_t \Phi(d_1) - K e^{-r\tau} \Phi(d_2)</script><p>其中$\Phi(\cdot)$是标准正态分布的累积分布函数。这就是<em>Black</em>、<em>Scholes</em>与<em>Merton</em>三位学者在二十世纪七十年代给出的结果，它第一次给出了欧式期权价格的封闭形式解，也几乎单枪匹马地催生了现代衍生品市场。</p>
 <p>我们不妨逐项拆解这个公式的含义。$Ke^{-r\tau}\Phi(d_2)$是「执行价格现值的风险中性期望」——粗略地说，它度量了期权最终被执行的可能性加权后的成本；而$S_t\Phi(d_1)$则是「标的资产现值的风险中性期望」。两项相减，恰好构成一个复制期权的动态对冲组合：持有多头$\Phi(d_1)$份标的资产，同时借入$Ke^{-r\tau}\Phi(d_2)$的现金。这正是无套利思想的落地——期权的价格，就是那个能够完美复制其支付的组合的成本。</p>
 <p><img src="/images/2026-01-02--Financial-Engineering-6/4.png" alt="Black-Scholes逻辑链"></p>
-<h1 id="希腊字母"><a href="#希腊字母" class="headerlink" title="希腊字母"></a>希腊字母</h1><p>Black-Scholes 公式的价值不仅在于给出价格，还在于它能给出价格对各个参数的敏感度，即所谓的「希腊字母」(Greeks)。其中最重要的两个是：</p>
-<script type="math/tex; mode=display">\Delta = \frac{\partial C}{\partial S} = \Phi(d_1), \qquad \Gamma = \frac{\partial^2 C}{\partial S^2} = \frac{\phi(d_1)}{S_t\sigma\sqrt{\tau}}</script><p>$\Delta$告诉我们期权价格对标的资产价格的敏感度，$\Phi(d_1)$恰好就是上面复制组合中标的资产的持仓份数，这绝非巧合——Delta 对冲正是 Black-Scholes 复制的核心。$\Gamma$则度量$\Delta$本身的变化速度，它衡量了期权价格函数的凸性。此外，还有对波动率敏感的 Vega、对时间敏感的 Theta 等，它们共同构成一套完整的风险管理工具箱，交易员正是依靠这些字母来监控和调整头寸的。</p>
-<h1 id="从离散到连续"><a href="#从离散到连续" class="headerlink" title="从离散到连续"></a>从离散到连续</h1><p>在本篇收束之前，我们回到本系列的起点，看一看离散模型与连续模型之间那根若隐若现的丝线。第二篇的两期模型、第四篇的多状态模型，其本质都是在离散的树上做「一步」定价；当我们把时间间隔$\Delta t$越缩越小、状态分叉越来越密，二叉树模型就会收敛到几何布朗运动，而由树上逐层倒推所得的期权价格，也会收敛到 Black-Scholes 公式。这正是著名的二叉树期权定价模型与 Black-Scholes 公式的对应关系。</p>
-<p>事实上，这一收敛并非偶然，它深刻揭示了两种模型的同源性：无论是离散的鞅定价，还是连续的 Itô 积分，背后都是同一条无套利原则。离散模型胜在直观、易算，连续模型胜在简洁、能给出闭式解，二者一脉相承。理解这一点，本系列前五篇的所有铺垫——复利、无套利、一价定律、等价鞅测度、完备性、Girsanov 定理——便都在 Black-Scholes 这里汇聚成了同一条河流，为后续更精细的模型铺好了地基。</p>
+<h1 id="希腊字母"><a href="#希腊字母" class="headerlink" title="希腊字母"></a>希腊字母</h1><p>Black-Scholes公式的价值不仅在于给出价格，还在于它能给出价格对各个参数的敏感度，即所谓的「希腊字母」(Greeks)。其中最重要的两个是：</p>
+<script type="math/tex; mode=display">\Delta = \frac{\partial C}{\partial S} = \Phi(d_1), \qquad \Gamma = \frac{\partial^2 C}{\partial S^2} = \frac{\phi(d_1)}{S_t\sigma\sqrt{\tau}}</script><p>$\Delta$告诉我们期权价格对标的资产价格的敏感度，$\Phi(d_1)$恰好就是上面复制组合中标的资产的持仓份数，这绝非巧合——Delta对冲正是Black-Scholes复制的核心。$\Gamma$则度量$\Delta$本身的变化速度，它衡量了期权价格函数的凸性。此外，还有对波动率敏感的Vega、对时间敏感的Theta等，它们共同构成一套完整的风险管理工具箱，交易员正是依靠这些字母来监控和调整头寸的。</p>
+<h1 id="从离散到连续"><a href="#从离散到连续" class="headerlink" title="从离散到连续"></a>从离散到连续</h1><p>在本篇收束之前，我们回到本系列的起点，看一看离散模型与连续模型之间那根若隐若现的丝线。第二篇的两期模型、第四篇的多状态模型，其本质都是在离散的树上做「一步」定价；当我们把时间间隔$\Delta t$越缩越小、状态分叉越来越密，二叉树模型就会收敛到几何布朗运动，而由树上逐层倒推所得的期权价格，也会收敛到Black-Scholes公式。这正是著名的二叉树期权定价模型与Black-Scholes公式的对应关系。</p>
+<p>事实上，这一收敛并非偶然，它深刻揭示了两种模型的同源性：无论是离散的鞅定价，还是连续的Itô积分，背后都是同一条无套利原则。离散模型胜在直观、易算，连续模型胜在简洁、能给出闭式解，二者一脉相承。理解这一点，本系列前五篇的所有铺垫——复利、无套利、一价定律、等价鞅测度、完备性、Girsanov定理——便都在Black-Scholes这里汇聚成了同一条河流，为后续更精细的模型铺好了地基。</p>
 <p><img src="/images/2026-01-02--Financial-Engineering-6/3.png" alt="从离散到连续"></p>
-<h1 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h1><p>本篇，我们走完了从离散到连续的一段关键路程。布朗运动为随机价格提供了数学载体，随机微分方程刻画了价格的连续演化，Itô 公式取代了普通微积分里的链式法则，而 Girsanov 定理则把风险中性定价推广到了连续时间。最终，这一切汇聚成 Black-Scholes 公式——一个把期权价格写成标的资产、执行价格、利率、波动率与剩余期限的函数，并能够被严格证明的封闭形式。</p>
-<p>值得注意的是，Black-Scholes 公式的优雅背后，也埋着它最著名的局限。它假设波动率恒定、价格服从几何布朗运动、市场可以连续交易且无摩擦，而这些假设在现实中往往并不成立——真实市场的波动率会微笑(Smile)、会聚簇，价格会出现跳跃，尾部比正态分布更「肥」。这些偏差，恰恰是后 Black-Scholes 时代无数改进模型——随机波动率模型、跳跃扩散模型、局部波动率模型——竞相登场的原因。矛盾是促进发展的原动力，正如本篇把离散模型的直觉淬炼成了连续模型的公式，金融工程的下一段路，也必然从这公式与现实的裂缝之间重新出发。</p>
+<h1 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h1><p>本篇，我们走完了从离散到连续的一段关键路程。布朗运动为随机价格提供了数学载体，随机微分方程刻画了价格的连续演化，Itô公式取代了普通微积分里的链式法则，而Girsanov定理则把风险中性定价推广到了连续时间。最终，这一切汇聚成Black-Scholes公式——一个把期权价格写成标的资产、执行价格、利率、波动率与剩余期限的函数，并能够被严格证明的封闭形式。</p>
+<p>值得注意的是，Black-Scholes公式的优雅背后，也埋着它最著名的局限。它假设波动率恒定、价格服从几何布朗运动、市场可以连续交易且无摩擦，而这些假设在现实中往往并不成立——真实市场的波动率会微笑(Smile)、会聚簇，价格会出现跳跃，尾部比正态分布更「肥」。这些偏差，恰恰是后Black-Scholes时代无数改进模型——随机波动率模型、跳跃扩散模型、局部波动率模型——竞相登场的原因。矛盾是促进发展的原动力，正如本篇把离散模型的直觉淬炼成了连续模型的公式，金融工程的下一段路，也必然从这公式与现实的裂缝之间重新出发。</p>
 
       
     </div>
@@ -632,8 +632,8 @@
         <div class="post-nav">
           <div class="post-nav-next post-nav-item">
             
-              <a href="/2025/12/09/2025-12-09--Financial-Engineering-5/" rel="next" title="金融工程（五）：多资产模型与 Girsanov 定理">
-                <i class="fa fa-chevron-left"></i> 金融工程（五）：多资产模型与 Girsanov 定理
+              <a href="/2025/12/09/2025-12-09--Financial-Engineering-5/" rel="next" title="金融工程（五）：多资产模型与Girsanov定理">
+                <i class="fa fa-chevron-left"></i> 金融工程（五）：多资产模型与Girsanov定理
               </a>
             
           </div>
@@ -954,7 +954,7 @@
             
 
             
-              <div class="post-toc-content"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%BC%95%E5%AD%90"><span class="nav-number">1.</span> <span class="nav-text">引子</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%B8%83%E6%9C%97%E8%BF%90%E5%8A%A8"><span class="nav-number">2.</span> <span class="nav-text">布朗运动</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%9A%8F%E6%9C%BA%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B"><span class="nav-number">3.</span> <span class="nav-text">随机微分方程</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Ito-%E5%85%AC%E5%BC%8F"><span class="nav-number">4.</span> <span class="nav-text">Itô 公式</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%A3%8E%E9%99%A9%E4%B8%AD%E6%80%A7%E5%AE%9A%E4%BB%B7"><span class="nav-number">5.</span> <span class="nav-text">风险中性定价</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Black-Scholes-%E5%85%AC%E5%BC%8F"><span class="nav-number">6.</span> <span class="nav-text">Black-Scholes 公式</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%B8%8C%E8%85%8A%E5%AD%97%E6%AF%8D"><span class="nav-number">7.</span> <span class="nav-text">希腊字母</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BB%8E%E7%A6%BB%E6%95%A3%E5%88%B0%E8%BF%9E%E7%BB%AD"><span class="nav-number">8.</span> <span class="nav-text">从离散到连续</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">9.</span> <span class="nav-text">总结</span></a></li></ol></div>
+              <div class="post-toc-content"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%BC%95%E5%AD%90"><span class="nav-number">1.</span> <span class="nav-text">引子</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%B8%83%E6%9C%97%E8%BF%90%E5%8A%A8"><span class="nav-number">2.</span> <span class="nav-text">布朗运动</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%9A%8F%E6%9C%BA%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B"><span class="nav-number">3.</span> <span class="nav-text">随机微分方程</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Ito%E5%85%AC%E5%BC%8F"><span class="nav-number">4.</span> <span class="nav-text">Itô公式</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%A3%8E%E9%99%A9%E4%B8%AD%E6%80%A7%E5%AE%9A%E4%BB%B7"><span class="nav-number">5.</span> <span class="nav-text">风险中性定价</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Black-Scholes%E5%85%AC%E5%BC%8F"><span class="nav-number">6.</span> <span class="nav-text">Black-Scholes公式</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%B8%8C%E8%85%8A%E5%AD%97%E6%AF%8D"><span class="nav-number">7.</span> <span class="nav-text">希腊字母</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BB%8E%E7%A6%BB%E6%95%A3%E5%88%B0%E8%BF%9E%E7%BB%AD"><span class="nav-number">8.</span> <span class="nav-text">从离散到连续</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">9.</span> <span class="nav-text">总结</span></a></li></ol></div>
             
 
           </div>

@@ -123,7 +123,7 @@
 <meta property="og:description" content="引子这是该系列的第二篇文章，在本文中，将简要地阐述衍生品定价的离散模型，其中最简单的是两期模型，并以此为基础，引入风险中性世界和风险中性概率等概念，它们是金融工程中十分重要的一些概念。 离散模型离散模型(Discrete Model)是金融工程中一类重要的数学模型。有别于连续模型(Continuous Model)，在离散模型中，资产的价格在几个离散的数值之间取值，时间也不是连续变化的，我们只考虑">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2025-09-04T21:59:57.000Z">
-<meta property="article:modified_time" content="2026-12-07T11:34:39.619Z">
+<meta property="article:modified_time" content="2026-12-07T22:16:10.475Z">
 <meta property="article:author" content="OnceBeta">
 <meta property="article:tag" content="Finance">
 <meta property="article:tag" content="Financial Engineering">
@@ -536,7 +536,7 @@
 <script type="math/tex; mode=display">\left \{ \begin{align*}
 & \pi_0^* = \frac{H(D)S_{1,1} (U) - H(U)S_{1,1} (D)}{S_{0,1} (S_{1,1} (U) - S_{1,1} (D))} \\
 & \pi_1^* = \frac{H(U) - H(D)}{S_{1,1} (U) - S_{1,1} (D)}
-\end{align*} \right.</script><p>观察上述结果，我们可以发现一个重要的事实，即该衍生品的定价与概率测度$\mathbb{P}$无关，这个结果乍一看令人感觉很是不可思议，考虑两种比较极端的情况，难道上涨概率为$p=99%$的标的资产，与上涨概率为$p’=1%$的标的资产，它们的衍生品价格是相同的吗？</p>
+\end{align*} \right.</script><p>观察上述结果，我们可以发现一个重要的事实，即该衍生品的定价与概率测度$\mathbb{P}$无关，这个结果乍一看令人感觉很是不可思议，考虑两种比较极端的情况，难道上涨概率为$p=99%$的标的资产，与上涨概率为$p」=1%$的标的资产，它们的衍生品价格是相同的吗？</p>
 <p>要回答这个问题，要回到无套利定价的核心上来。无套利定价所强调的原则是无套利，而不关心市场是否均衡。也就是说，如果衍生品的价格不等于无套利定价的结果，市场上就会出现套利机会。而市场均衡只是无套利的充分条件，并非必要条件，我们在进行无套利定价时并不关心标的资产的价格是如何产生的。</p>
 <h1 id="风险中性概率测度"><a href="#风险中性概率测度" class="headerlink" title="风险中性概率测度"></a>风险中性概率测度</h1><p>由上节结果可知，衍生品定价与概率测度$\mathbb{P}$无关，即无论现实世界中标的资产涨跌概率是多少，都不会影响衍生品的价格。那么，我们便可以构造一个定价测度$\mathbb{Q}\sim\mathbb{P}$使得标的资产的期望收益率严格等于无风险收益率，这样的一个「公平」的概率测度，便是风险中性概率测度(Risk-neutral Probability Measure)。</p>
 <p>沿用上节中对于两期模型的一系列假设，风险中性概率测度下的上涨概率$q$，满足如下条件：</p>
